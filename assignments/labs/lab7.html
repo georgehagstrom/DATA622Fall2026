@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Homework 7: Neural Networks – DATA 622 Fall 2026</title>
+<title>Homework 7: Neural Networks for Anomaly Detection – DATA 622 Fall 2026</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -69,7 +69,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
-<meta property="og:title" content="Homework 7: Neural Networks – DATA 622 Fall 2026">
+<meta property="og:title" content="Homework 7: Neural Networks for Anomaly Detection – DATA 622 Fall 2026">
 <meta property="og:description" content="DATA 622 - Machine Learning and Big Data - CUNY School of Professional Studies">
 <meta property="og:site_name" content="DATA 622 Fall 2026">
 </head>
@@ -83,7 +83,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">Homework 7: Neural Networks</li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">Homework 7: Neural Networks for Anomaly Detection</li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -328,7 +328,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Homework 7: Neural Networks</h1>
+<h1 class="title">Homework 7: Neural Networks for Anomaly Detection</h1>
 </div>
 
 
@@ -347,40 +347,62 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="instructions" class="level2">
 <h2 class="anchored" data-anchor-id="instructions">Instructions</h2>
-<p>For this problem you may elect to create a quarto markdown notebook or google colab. I recommend google colab with the free pro account for stundents and creating a GPU/TPU runtime. <a href="https://github.com/intro-stat-learning/ISLP_labs/blob/stable/Ch10-deeplearning-lab.ipynb">Lab 10 from ISLP</a> provides an excellent starting point for this lab. Look for the part of the code where the <a href="https://cave.cs.toronto.edu/kriz/cifar.html">‘CIFAR100’</a> is loaded and used to train a basic CNN. There will be some updates to the code that you need to make to make it work on ‘colab’. I will release a vignette during the week which adapts the ISLP code to ‘colab’ and shows some of the techniques required to train using GPUs on that site.</p>
-<p>If you are working in google colab, I recommend having a separate “work” notebook where you code and work out the problems, and at the end organize all code carefully for the final submitted notebook. It is easy for notebooks to have problems because of the potential for non-ordered execution of code chunks. Submit a pdf version of your colab notebook and a link to your notebook (make it shareable with me).</p>
+<p>For this notebook, you will either need to use your own GPU or use a GPU instance from a cloud provider. Three good cloud provider options include the databricks free edition, which you already set up for the project, google colab, or kaggle notebooks. You may need to verify your identity in order to access GPUs on the cloud. See here for more details on each option:</p>
+<ul>
+<li><a href="https://docs.databricks.com/aws/en/compute/serverless/gpu">Databricks</a></li>
+<li><a href="https://colab.research.google.com/notebooks/gpu.ipynb">Google Colab</a></li>
+<li><a href="https://www.kaggle.com/docs/notebooks">Kaggle</a></li>
+</ul>
+<p>To turn in your assignment, run your notebook from a fresh environment from top to bottom and submit the resulting ipynb file. I also recommend printing that file to pdf and submitting that too. This will ensure that I am able to read your assignment no matter what. Do not simply submit a link to a shared version of your notebook, as this does not guarantee that the version that I read is the version you intended to submit.</p>
+<p>I recommend keeping a separate scratch notebook where you work on your code and experiment and then compiling a finished, clean notebook to run and submit.</p>
 </section>
 <section id="overview" class="level2">
-<h2 class="anchored" data-anchor-id="overview">Overview:</h2>
-<p>The <a href="https://github.com/intro-stat-learning/ISLP_labs/blob/stable/Ch10-deeplearning-lab.ipynb">ISLP lab example from chapter 10</a> used a shallow CNN consisting of 4 blocks of paired of convolutional and max-pooling layer. Each block halves the spatial resolution but increases the number of channels in the feature map, from the 3 input color channels to 32, 64, 128, and then 256. After the 4 blocks, there is a small multilayer perceptron that performs the final classification. This network flattens the output, performs dropout for regularization, and then has one layer of ReLU that reduces from 1024 to 512, and then a final layer which reduces those 512 inputs to 100 logit weights, each corresponding to a CIFAR100 image class, for the final classification. This architecture achieved an accuracy of 44% on the test-set, which is impressive given the large number of categories but well below the accuracy achiveable by the best methods. In the following problems you will modify the architecture, hyperparameters, and the training data in order to see how much you can improve the classification accuracy.</p>
-</section>
-<section id="problem-1-assessing-the-original-fit" class="level2">
-<h2 class="anchored" data-anchor-id="problem-1-assessing-the-original-fit">Problem 1: Assessing the Original Fit</h2>
-<ol type="a">
-<li><p>Copy the relevant code from the ISLP notebook and adapt it to colab if necessary. Load CIFAR100. Train the nework for 50 epochs, holding out 20% for at each epoch. Report the validation set accuracy for the the training epoch where the validation accuracy is highest. Calculate the test-set accuracy of the best model, but do not look at it (save it to a variable for comparison at the end). Plot the training and validation accuracy at each epoch, do you see evidence of overfitting?</p></li>
-<li><p>For each class within CIFAR100, find the accuracy of the model on the validation set for members of that class. Report the 10 classes with the highest accuracy and the 10 classes with the lowest accuracy, alongside the accuracy for each of the indentified classes.</p></li>
-<li><p>Identify 5 samples from the validation set that are misclassified. Plot those images along with the correct class label and the incorrect prediction. Comment on the misclassified images: in which cases does the incorrect prediction make sense to you?</p></li>
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>Recognizing defective products on an assembly line is an important application of neural networks. Amazon created a benchmark dataset for identification of defective products called VisA, see here for the dataset and a publication discussing it:</p>
+<ul>
+<li><a href="https://github.com/amazon-science/spot-diff">VisA Dataset</a></li>
+<li><a href="https://github.com/amazon-science/spot-diff/blob/main/split_csv/2cls_highshot.csv">VisA train/test split (<code>2cls_highshot.csv</code>)</a>: use this split throughout the assignment</li>
+<li><a href="https://arxiv.org/abs/2207.14315">VisA Paper: SPot-the-Difference Self-Supervised Pre-training for Anomaly Detection and Segmentation</a></li>
+</ul>
+<p>In this lab assignment, you will compare several different approaches for detecting defective products.</p>
+<p>Two useful jupyter notebooks where we either use the same dataset or similar neural network architectures are:</p>
+<ol type="1">
+<li><a href="https://github.com/georgehagstrom/DATA622Fall2026/blob/main/website/vignettes/cnn-vignette.ipynb">CNN Vignette</a></li>
+<li><a href="https://github.com/georgehagstrom/DATA622Fall2026/blob/main/website/vignettes/visa_patch_knn_vignette.ipynb">VisA Patch-kNN Vignette</a></li>
 </ol>
 </section>
-<section id="problem-2-augmenting-the-data" class="level2">
-<h2 class="anchored" data-anchor-id="problem-2-augmenting-the-data">Problem 2: Augmenting the Data</h2>
+<section id="problem-1-convolutional-neural-network-baseline" class="level2">
+<h2 class="anchored" data-anchor-id="problem-1-convolutional-neural-network-baseline">Problem 1: Convolutional Neural Network Baseline</h2>
 <ol type="a">
-<li>Data augmentation is a technique that takes advantage of the fact that the identifiability of an image to the human visual cortex is preserved after certain types of perturbations, for instance slight changes in color, brightness, rotations, or being partially obscured. ‘pytorch’ has tools which allows you to apply random transformations of this type when training data is loaded, allowing you to artificially increase the size of your data. You can specify a transformation in the ‘DataLoader’ using the ‘transform’ keyword. Create a transformation using ‘transforms.compose’ and combining your selection of ‘RandomHorizontalFlip’, ‘RandomCrop’, ‘ColorJitter’, ‘RandomRotation’, and ‘RandomErasing’. Put ‘RandomErasing’ last and add ‘transforms.Normalize((0.5071, 0.4865, 0.4409), (0.2673, 0.2564, 0.2762))’ just before any use of ‘RandomErasing’. Keep hyperparameters for these transformations modest. Only apply these transformations to the training dataloader. Retrain the model from Problem 1 using the augmented data, increasing the number of epochs up to 300 to account for the increased dataset. Plot the training and validation error, and record the test error. How do overfitting and validation error compare to problem 1?</li>
+<li><strong>Initial Architecture and Training:</strong></li>
 </ol>
+<p>Using <code>pytorch</code>, construct a small convolutional neural network class with your desired architecture for the problem. I encourage you to experiment, but you may also use something similar to the approach in the <a href="https://github.com/georgehagstrom/DATA622Fall2026/blob/main/website/vignettes/cnn-vignette.ipynb">class vignette</a>. In that vignette we used four blocks, each consisting of a single 3×3 convolutional layer, batch normalization, a ReLU activation, and 2×2 max pooling, with the number of filters doubling each layer from 64 to 512 at the last convolutional layer. Global average pooling then reduces the final feature maps to a single 512-dimensional vector, which feeds a prediction head combining dropout, a 512-unit hidden layer with ReLU, and a single output giving the defect logit, which was evaluated using <code>binary_cross_entropy_with_logits</code>. Depending on your compute availability, either set aside a validation set of 20% of the training data (stratified by defect) or use 5-fold cross validation, and train for up to 60 epochs, using the validation set loss to pick the network weights at the epoch with the lowest validation loss. If using cross-validation you may average predictions of the best model on each fold. If your compute is very constrained, you may elect to train models for each of <code>candle</code>, <code>pcb1</code>, and <code>capsules</code> only.</p>
+<p>After training is complete, make a plot of the training and validation loss for each product class. Then write a short answer describing your architecture, training setup and what you observed in training, including how much the best validation epoch varied amongst classes, what the outcome would have been had you used the model at the end of training instead of picking the best epoch, and how the validation and training loss compared to each-other throughout training.</p>
+<ol start="2" type="a">
+<li><strong>Evaluation Metrics:</strong></li>
+</ol>
+<p>Evaluate the performance of each model on the test set according to the following three metrics: log-loss, AUC, and recall at a 1% false positive rate (i.e.&nbsp;find the threshold for each model at which the error rate on non-defective objects in the test set is 1%, and compute the fraction of defective objects in the test set flagged at that threshold, i.e.&nbsp;the recall). Report these results in a table. Are the three metrics consistent across all the different categories of objects? Which category is hardest? For that category, select one false positive and one missed defect at the 1% false positive rate threshold (if they exist) and visualize them, and discuss whether you think it should be difficult. Which metric do you think would be most relevant in an assembly line setting and why?</p>
 </section>
-<section id="problem-3-widening-the-network" class="level2">
-<h2 class="anchored" data-anchor-id="problem-3-widening-the-network">Problem 3: Widening the Network</h2>
+<section id="problem-2-comparison-with-a-pretrained-model" class="level2">
+<h2 class="anchored" data-anchor-id="problem-2-comparison-with-a-pretrained-model">Problem 2: Comparison with a Pretrained Model</h2>
 <ol type="a">
-<li>Maintaining the augmented dataset that you used in Problem 2, create a new neural network with more channels in each convolutional layer. Make sure that the number of channels in the output of each layer matches the number of input channels in the next layer, including in the classification part of the network. This is specified in the ‘sizes’ argument in the ISLP example (and in the ‘self.output’ for the classification part). Train this network and report its performance as in Problem 2. You may want to experiment with the learning rate, solver (for example using ‘Adam’ instead of ‘RMSProp’), weight decay, or other hyperparameters.</li>
+<li><strong>Adapting a Pre-Trained Model</strong></li>
 </ol>
+<p>An alternative to training your own CNN from scratch is to modify a network that has already been trained on a large image dataset. For this problem you will select one of three options:</p>
+<ol type="1">
+<li><p>Training a logistic regression layer on top of <code>DINOv2</code> features. <code>DINOv2-base</code> is a vision transformer trained in 2023. Its output is a 768x1 vector of features, which can be used to pre-process the training and testing sets into a dataset with 768 features. You can then use <code>sklearn</code> to train a logistic regression model on the training set (you should use regularization and cross-validation to pick hyperparameters). Selecting this option obviates the need for epochs.</p></li>
+<li><p>Full fine-tuning on <code>ResNet-50</code>. <code>ResNet-50</code> is a large CNN trained to identify 1000 object categories. In order to use it to identify defects you must replace the classification head with a single logit to predict a defect, and you must also unfreeze and update the network weights (fine-tuning) by training using <code>pytorch</code> on each VisA training set. The workflow here is similar to 1(a): hold out 20% for validation and pick the weights which have the lowest loss on the validation set. I recommend using a maximum of 20 epochs (fine tuning usually needs far fewer), and making the learning rate higher for the classification head than the rest of the weights.</p></li>
+<li><p>LoRA fine-tuning on <code>DINOv2</code>. This combines ideas from both options above. Add a linear output layer on top of the <code>DINOv2</code> output (the CLS token), which takes the place of the logistic regression. Then use the <code>peft</code> library to implement low rank adaptation (LoRA) fine-tuning. There are a number of hyperparameter choices you could make here, but I recommend starting around rank of 8 (<code>r=8</code>) adapting the <code>query</code> and <code>value</code> modules in every layer (the default). Similar training loop to suggestion 2 should work well, though you may need to experiment with learning rate.</p></li>
+</ol>
+<p>Describe the option that you picked, the training setup that you used, and your choice of hyperparameters (if you tried any experiments that didn’t work, feel free to mention that too). Plot the training and validation losses per category and compare to what you observed in 1(a). If using option 1, plot cross-validated log-loss against regularization strength instead.</p>
+<ol start="2" type="a">
+<li><strong>Comparing to your CNN</strong></li>
+</ol>
+<p>Evaluate your adapted pre-trained models on the test set in the same way as 1(b). How does pre-training compare to what you were able to achieve using your training from scratch approach? Do the same categories remain challenging for your pre-trained model?</p>
 </section>
-<section id="problem-4-deep-learning" class="level2">
-<h2 class="anchored" data-anchor-id="problem-4-deep-learning">Problem 4: Deep Learning</h2>
-<ol type="a">
-<li><p>CNNs can be made deeper by stacking multiple convolutional layers directly together before each max-pooling layer. Attempt to increase the accuracy even further by increasing the number of convolutional layers in each building block, putting 2, 3, or 4 convolutional layers before each max-pooling layer (feel free to experiment with more, but you will eventually become limited by the lack of training data and compute budget). Train this network. What do you observe about the training and testing accuracy? You will likely need to go to a smaller batch size to make this model fit in the GPU memory. For an A100 I recommend 512 batch size, but you can experiment to make it work for your GPU and code setup. Note that batch size and learning rate should have an inverse relationship.</p></li>
-<li><p>It is likely that the model you ran in part (a) failed to learn. This is due to the dead-neuron/vanishing gradient problem, where paths through multiple layers in the network saturate to 0. This problem arises with many activation functions, and while it is somewhat mitigated by the ‘ReLU’ design, it can occur there. The dead neuron problem is exacerbated the deeper the network is. One solution to it is to to normalize the activations being fed to each ‘ReLU’ layer during training. The way this works is for each batch, a ‘nn.BatchNorm1d’ or ‘nn.BatchNorm2d’ layer will normalize the inputs coming into it so they have 0 mean and unit variance for the given training batch. Add ‘nn.BatchNorm1d’ and ‘nn.BatchNorm2d’ to your neural network as appropriate before each ‘ReLU’ layer. Train the network. You may need to experiment with learning rate and weight decay. Increase weight decay (or add additional dropout) if there is a big discrepancy between test and train accuracy. See if you can improve upon your best model result on the validation set.</p></li>
-<li><p>Report the test set results for each network in a table.</p></li>
-</ol>
+<section id="problem-3-which-models-can-predict-a-novel-defect" class="level2">
+<h2 class="anchored" data-anchor-id="problem-3-which-models-can-predict-a-novel-defect">Problem 3: Which models can predict a novel defect?</h2>
+<p>An even more challenging problem is to test the models on a defect type that they had not seen yet in training. The VisA dataset contains information on defect type. For the <code>pcb1</code> category, there are three defect types with at least 20 examples in the dataset. For each of these defect classes, perform the following experiment using the model architectures and training loops you developed in 1(a) and 2(a): train the models on the training set with that defect type removed, then evaluate AUC and recall at 1% false positive rate on the removed type, comparing to a model trained on the full training set. Because the model trained without the removed type has never seen any of its images, evaluate it on all images of that type (training and test); evaluate the model trained on the full training set on the test images of that type only. Does this method of evaluation change either the absolute or relative performance of the models? Plot the distribution of defect probability scores for the held-out defect, the defects in test set that were part of a category that was trained on, and the non-defect objects in the test set. Is the held-out defect distribution more like the seen-defects, the non-defects, or in-between?</p>
 
 
 </section>
