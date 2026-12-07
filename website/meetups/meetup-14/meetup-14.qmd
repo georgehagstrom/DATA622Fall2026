@@ -1,5 +1,5 @@
 ---
-title: "DATA 622 Meetup 14: RNNs and Text"
+title: "DATA 622 Meetup 14: Pretrained Models and Transformers"
 format: revealjs
 logo: ../../images/CUNY_SPS_Logo_Wide.png 
 footer: "DATA 622"
@@ -9,24 +9,376 @@ jupyter: data622
 ---
 
 
+## December 15th Capstone Showcase!
+
+![](Dec2026Seminar.png){height=500}
+
+[Sign up](https://us02web.zoom.us/meeting/register/UYDA_CApTNaen1cMy510VA)
+
+
+## New Course Announcement
+
+- DATA 661: Independent Study in Agentic Coding
+- Professor: Andy Catlin
+
+::: {style="font-size: 70%;"}
+- You’ll direct an AI coding agent such as Claude Code to build applications, from first idea to working product.
+- You’ll do the most human tasks yourself, before and after the build: discovery (deciding what to build) and evaluation (judging whether it worked).
+- Data science and GenAI graduates often go on to careers as product managers or applied AI engineers, so you’ll practice each task from both points of view.
+:::
+
+
 ## Week Summary
 
-<!-- TODO: in Spring this deck said Lab 7 was due 5/10, two weeks later than the
-     published schedule. The Fall schedule puts Lab 7 at the Nov 30 meetup
-     (due Sun 11/29). Pick whichever you actually want and delete this note. -->
-- CIFAR100 problem: Lab 7 Due 11/29
-    - Lab 8 shortened, available soon
-- Schedule Final Presentations Next Week
-- RNNs and Text this week
-- Pretrained Models next week
-
-
-## End of Semester Gathering?
-
-- Post in the Slack if you are interested!
+- Lab 7 due Sunday December 13th
+- Final Project Demos next week
+- This week: transformers, attention, and pre-trained networks
 
 
 
+## Pre-Trained Models: Hugging Faces
+
+![HF: State of Open Source 2026](hugging_faces.png)
+
+- The top 200 models are 50\% of the downloads
+
+
+## Foundation Models
+
+![Stanford AI Report 2024](foundation_models.png)
+
+- Large number of foundation models released
+
+## What is a foundation model?
+
+- Very Large, generalist model
+
+::: {layout="[[25,75],[25,75],[25,75]]" layout-valign="center"}
+![](qwen_logo.png)
+
+Text: up to 235B parameters
+
+![](meta_logo.png)
+
+Images: DINOv2, up to 1.1B parameters
+
+![](chronos_logo.png)
+
+Time series: up to 710M parameters
+:::
+
+## What is a Foundation Model?
+
+
+- Trained on huge, but non-specific datasets
+
+![](training_data_owid.png)
+
+
+## What is a Foundation Model?
+
+- Text, images, even time series
+
+![](training_data_sizes.png)
+
+
+
+
+## What is a Foundation Model?
+
+:::: {.columns}
+
+::: {.column width=45%}
+- Self-supervised
+  - Unseen image patch
+  - Next token
+:::
+
+::: {.column width=55%}
+::: {.r-stack}
+::: {.fragment .fade-out fragment-index=0}
+![He et al. 2021](mae.png)
+:::
+
+::: {.fragment fragment-index=0}
+![Alammar: The Illustrated GPT-2](next_token.gif)
+:::
+:::
+:::
+
+::::
+
+
+## Foundation Models are Bigger and Better
+
+::: {style="background: #f3f5f8; border-left: 8px solid #2a76dd; border-radius: 8px; padding: 0.8em 1.2em; margin-top: 1em;"}
+Unless you are a huge organization, a foundation model will be larger, will be trained on more data, and will be trained by much greater computational resources than whatever you can do on your own.
+:::
+
+
+
+
+
+## Pre-Trained Models Rapidly Adapt
+
+![Kolesnikov et al. 2020](bit_fig1.png)
+
+- Seeing a small number training data enables a foundation model to perform at a high level
+
+
+## Fine Tuning Large Models
+
+- LLMs start life as "Base Models"
+- They just produce text:
+
+![](mistral_text.png)
+
+
+## Fine Tuning Large Models
+
+- To make LLMs useful, they must be specified to a task
+- Train them on examples of what you are looking for!
+
+```{python}
+#| echo: true
+#| eval: false
+
+{"messages": [
+  {"role": "user", "content": "What are the main risks of investing in bonds?"},
+  {"role": "assistant", "content": "The main risks include interest rate risk, credit risk, and inflation risk..."},
+  {"role": "user", "content": "Can you explain interest rate risk more?"},
+  {"role": "assistant", "content": "When interest rates rise, existing bond prices fall because..."},
+  {"role": "user", "content": "So should I avoid bonds when rates are rising?"},
+  {"role": "assistant", "content": "Not necessarily. Short-duration bonds are less affected..."}
+]}
+
+```
+
+
+## Fine Tuning
+
+- Fine tuning works like regular training but:
+  - Smaller Dataset
+  - Fewer epochs
+  - Sometimes only modify part of the network
+
+
+
+
+
+## Fine Tuning ResNet-50
+
+- Option 1: Entire Network
+
+```{python}
+#| echo: true
+#| eval: false
+
+class ResNetCIFAR(nn.Module):
+
+    def __init__(self):
+        super(ResNetCIFAR, self).__init__()
+        self.resnet = torchvision.models.resnet50(weights="IMAGENET1K_V2") # Get the weights
+        self.resnet.fc = nn.Linear(2048, 100) # Replace the last layer. This is just the lingo used in the
+        # original resnet object, fc stands for fully connected
+
+    def forward(self, x):
+        # A few things are happening here. upsample is scaling up
+        # the input image to the 224x224 resnet input size. Then self.resnet
+        # applies the resnet network to the image.
+        return self.resnet(upsample(x))
+
+# Create an instance
+resnet_model = ResNetCIFAR()
+
+```
+
+
+## Fine Tuning ResNet-50
+
+- Entire Network
+
+```{python}
+#| echo: true
+#| eval: false
+
+# We get the parameters for each layer separately
+head_params = list(resnet_model.resnet.fc.parameters())
+body_params = [p for name, p in resnet_model.named_parameters() if not name.startswith('resnet.fc')]
+
+# We define the optimizer, note that we put a different learning rate for each group of parameters
+resnet_optimizer = Adam([{'params': body_params, 'lr': 1e-4},
+                         {'params': head_params, 'lr': 1e-3}],
+                        weight_decay=1e-4)
+
+# This is the training module
+resnet_module = SimpleModule.classification(resnet_model, num_classes=100, optimizer=resnet_optimizer)
+
+resnet_trainer = Trainer(max_epochs=3,
+                         accelerator='gpu',
+                         precision='16-mixed',
+                         logger=CSVLogger('logs', name='ResNet50'),
+                         callbacks=[ErrorTracker(), PrintMetrics(),
+                                    ModelCheckpoint(monitor='valid_loss', mode='min')])
+
+resnet_trainer.fit(resnet_module, datamodule=pretrained_dm)
+
+```
+
+
+## Fine Tuning ResNet-50
+
+- Loop through and freeze/unfreeze!
+
+```{python}
+#| echo: true
+#| eval: false
+# Freeze everything except the last block (layer4) and the output layer (fc) via a loop
+
+for name, param in resnet_model.resnet.named_parameters():
+    if not name.startswith(('layer4', 'fc')):
+        param.requires_grad = False
+
+
+```
+
+## Fine Tuning ResNet-50
+
+- Loop through and freeze/unfreeze!
+- Typical to fine-tune layers near the top
+
+
+
+## Fine Tune Big Models?
+
+- BERT has 150M parameters
+- Qwen 0.5B
+- Others have much more, some approach 1T parameters
+- Will NOT fit in your GPU RAM
+
+## LoRA
+
+- LoRA stands for Low Rank Adaptation
+- For the Linear Algebra Knowers:
+
+$$
+L = M_1 \times M_2^t
+$$
+
+- $M_1$ and $M_2$ are $N\times r$ matrices
+- Way of generating full size matrix with small number of parameters to learn
+
+## LoRA
+
+- LoRA stands for Low Rank Adaptation
+- For the Linear Algebra Knowers:
+
+$$
+Q_{FT} = Q + \alpha L
+$$
+
+
+## LoRA
+
+- LoRA is standard technique to fine-tune large transformers
+- Key hyperparameters:
+  - Rank $r$: Higher $r$ is more complex and costlier
+  - Higher $\alpha$: $\alpha$ is "size" of perturbation
+  - Components: 'q_proj' and 'v_proj', 'MLP' layer
+- Apply LoRA to every layer
+
+## LoRA Implementation
+
+- Hugging Faces has great tools for this
+
+```{python}
+#| echo: true
+#| eval: false
+
+class DinoLoRA(nn.Module):
+
+    def __init__(self):
+        super(DinoLoRA, self).__init__()
+        lora_config = LoraConfig(r=8,  # rank of each update
+                                 lora_alpha=16, # scale of the update
+                                 lora_dropout=0.1,
+                                 target_modules=['query', 'value'])  # which weight matrices to adapt
+        # This line is doing a lot of work. It is loading the DINOv2 model but enabling the
+        # training to occur throught the sparse weights
+        self.dino = get_peft_model(AutoModel.from_pretrained("facebook/dinov2-base"), lora_config)
+        self.head = nn.Linear(768, 100) # Adding the classifier head
+
+    def forward(self, x):
+        # Get the cls token (and upsample)
+        cls_token = self.dino(pixel_values=upsample(x)).last_hidden_state[:, 0]
+        # Apply the classifier head
+        return self.head(cls_token)
+
+lora_model = DinoLoRA()
+lora_model.dino.print_trainable_parameters()
+
+```
+
+
+## LoRA Implementation
+
+- Hugging Faces has great tools for this
+
+```{python}
+#| echo: true
+#| eval: false
+
+lora_params = [p for p in lora_model.dino.parameters() if p.requires_grad]
+
+# Different learning rate for the classification head
+lora_optimizer = Adam([{'params': lora_params, 'lr': 2e-4},
+                       {'params': lora_model.head.parameters(), 'lr': 1e-3}])
+
+lora_module = SimpleModule.classification(lora_model, num_classes=100, optimizer=lora_optimizer)
+
+lora_trainer = Trainer(max_epochs=2,
+                       accelerator='gpu',
+                       precision='16-mixed',
+                       logger=CSVLogger('logs', name='DINOv2_LoRA'),
+                       callbacks=[ErrorTracker(), PrintMetrics(),
+                                  ModelCheckpoint(monitor='valid_loss', mode='min')])
+
+lora_trainer.fit(lora_module, datamodule=pretrained_dm)
+
+```
+
+## Should you fine tune?
+
+- Range of alternatives for text and images:
+
+::: {style="font-size: 75%;"}
+| Approach | Fits when |
+|---|---|
+| Prompting (zero-shot) | Large model already can do the task |
+| Few-shot prompting | A few examples clarify an ambiguous task |
+| Retrieval (RAG) | The model needs new knowledge to work |
+| Agentic workflow | Task breaks into verifiable steps |
+| Training from scratch | Your dataset is very unique  |
+| **Fine-tuning (full or LoRA)** | Simpler approaches fall short on accuracy, style, or cost at scale |
+
+
+: {tbl-colwidths="[32,68]"}
+:::
+
+
+## Transformers and Attention
+
+:::: {.columns}
+
+::: {.column width=40%}
+- Most foundation models based on the idea of *attention*
+:::
+
+::: {.column width=60%}
+![Vaswani et al. 2017](attention_paper.png){height=520}
+:::
+
+::::
 
 ## Sequential Data
 
@@ -73,93 +425,9 @@ jupyter: data622
 
 :::
 
+## Neural Networks use One-Hot to Read
 
-
-## RNN Architecture
-
-- Network has $K$ internal layers
-- Activations $A_{lk}$ at sequence point $l$
-- Need weights for the inputs $X_{il}$:
-
-$$
-A_{lk} = g\left(\sum_{j=1}^p w_{jk} X_{lj} + \cdots \right)
-$$
-
-
-## RNN Architecture
-
-- Network has $K$ internal layers
-- Activations $A_{lk}$ at sequence point $l$
-- Need weights for the old activations $A_{(l-1),s}$:
-
-$$
-A_{lk} = g\left(\sum_{j=1}^p w_{jk} X_{lj} + \sum_{s=1}^K u_{sk} A_{(l-1),s} + \cdots \right)
-$$
-
-## RNN Architecture
-
-- Network has $K$ internal layers
-- Activations $A_{lk}$ at sequence point $l$
-- Need a bias:
-
-$$
-A_{lk} = g\left(w_{0k} +\sum_{j=1}^p w_{jk} X_{lj} + \sum_{s=1}^K u_{sk} A_{(l-1),s} \right)
-$$
-
-
-## RNN Architecture
-
-- Need to Calculate Output $O_l$:
-- Regression:
-
-$$
-O_l = \beta_0 + \sum_k=1^K \beta_k A_{lk}
-$$
-
-## RNN Architecture
-
-- Need to Calculate Output $O_l$:
-- Classification:
-
-$$
-O_l = g(\beta_0 + \sum_k=1^K \beta_k A_{lk})
-$$
-
-## RNN Architecture
-
-- Need to Calculate Output $O_l$:
-- Can also calculate $O_l$ using some additional layers
-
-
-
-## RNN Use Cases
-
-- Time Series (624.....)
-  - But check out _Reservoir Computing_
-- All sorts of device use cases
-- Audio processing
-- NLP (But have been superseeded recently)
-
-
-## RNN Example: IMDB Sentiment
-
-![imdb.com](imdb.png)
-
-- IMDB contains millions of movie reviews
-- Can we predict sentiment from text?
-
-
-## How Can a Neural Network Read?
-
-- NLP always involves feature engineering:
-  - Tokenize into words or n-grams
-  - Use Sentiment Lexicon
-  - One-Hot Encode and use ML?
-
-
-
-## One-Hot and Meaning?
-
+- How to convert words to numbers?
 - Consider words "angry" and "mad"
   - Almost the same word
   - Training treats them as independent
@@ -199,32 +467,6 @@ $$
 
 ![Jay Alammar](embedding3.png)
 
-
-## How to Embed?
-
-- DIY Option:
-  - Pick a dimension $m$
-  - Learn $10000 \times m$ weights
-
-```{python}
-#| echo: true
-#| eval: false
-
-class LSTMModel(nn.Module):
-    def __init__(self, input_size):
-        super(LSTMModel, self).__init__()
-        self.embedding = nn.Embedding(input_size, 64)
-
-```
-
-
-## How to Embed?
-
-- DIY Option:
-  - Pick a dimension $m$
-  - Learn $10000 \times m$ weights
-  - Weights are trained from scratch each time
-  - Embedding is unsophisticated, but optimized to your problem
 
 
 ## How to Embed?
@@ -304,160 +546,298 @@ particular task
   - Renamed $h$ for LSTM
 - LSTM has a "memory" called $C$ (Cell State) 
 
-## Cell State Updates
+## Contextual Meaning
 
-- Each new token, update $C_l$
-- Forget part of $C_{l-1}$
-- Add new info from $X_{l}$ and $h_{l-1}$
+- Consider an LSTM Processing this Text
 
-$$
-C_l = f_l C_{l-1} + i_l \tilde{C}_l
-$$
-
-
-## Forgetting
-
-- Forgetting is number between 0 and 1
-- Depends on $h_{l-1}$ and $X_l$
-
-![Christopher Olah](forget.png)
-
-
-## Input
-
-- Input is number between 0 and 1
-- Candidate state is new info to add
-
-![Christopher Olah](input.png)
+![](context-1.png){fig-align="center"}
 
 
 
-## Cell State Update Diagram
+## Contextual Meaning
 
-- Ready for the update
+- Pronouns embedded as vectors, but mean specific things
 
-![Christopher Olah](forget.png)
-
-
-## Update Hidden State
-
-- The hidden state is calculated from the cell state
-
-![Christopher Olah](hidden.png)
-
-
-## PyTorch Implementation
-
-```{python}
-#| echo: true
-#| eval: false
-
-class LSTMModel(nn.Module):
-    def __init__(self, input_size):
-        super(LSTMModel, self).__init__()
-        self.embedding = nn.Embedding(input_size, 64)
-        self.lstm = nn.LSTM(input_size=64,
-                            hidden_size=64,
-                            batch_first=True)
-        self.dense = nn.Linear(64, 1)
-    def forward(self, x):
-        val, (h_n, c_n) = self.lstm(self.embedding(x))
-        return torch.flatten(self.dense(val[:,-1]))
-
-```
-
-
-## LSTM Architecture Tips
-
-- Hidden Layers Become Harmful Fast
-  - LSTM doesn't totally eliminate vanishing gradients
-- Width depends on your training data
-- Dropout, weight decay, layer norm, early stopping, data augmentation
-   - Weight Freezing for Embedding
+![](context-2.png){fig-align="center"}
 
 
 
-## Optuna
 
-::: {.incremental}
-- How do we systematically search to find the best hyperparameters when there are many?
-- Grid Search is ineffcient when there are many parameters
-- Better: Sample parameters randomly, bias to where you have been getting better results
+## Contextual Meaning
+
+- LSTM incorporates their meaning via long-range states
+
+
+![](context-2.png){fig-align="center"}
+
+
+
+## Contextual Meaning
+
+- Later, same pronouns may occur
+
+
+![](context-2.png){fig-align="center"}
+
+
+
+## Contextual Meaning
+
+- LSTM's understanding too compressed to remember previous context
+
+
+![](context-4.png){fig-align="center"}
+
+
+## Context
+
+- Distant words hold key context
+
+
+![](context-4.png){fig-align="center"}
+
+
+
+## Attention
+
+- Attention is a mechanism to "update" the meaning of a word based on the surrounding context
+
+
+## Attention
+
+- Consider simple sentence
+
+
+![](attention-1.png){fig-align="center"}
+
+
+
+## Attention
+
+- Each token has an embedding
+
+
+![](attention-2.png){fig-align="center"}
+
+
+
+## Attention
+
+- Nearby tokens give context, change embedding in next layer
+
+
+![](attention-3.png){fig-align="center"}
+
+
+## Attention
+
+- Accumulate changes to embedding in next layer
+
+
+![](attention-4.png){fig-align="center"}
+
+
+
+## Attention
+
+- Accumulate changes to embedding in next layer
+
+
+![](attention-5.png){fig-align="center"}
+
+
+
+## Attention
+
+- Accumulate changes to embedding in next layer
+
+
+![](attention-6.png){fig-align="center"}
+
+
+
+## Transformer Achitecture
+
+- A transformer is an architecture containing layers of
+transformer blocks.
+
+![](transformer.png){width="80%" fig-align="center"}
+
+
+## Transformer Layer
+
+- Transformer Layer has two parts:
+  - Attention Mechanism
+  - MLP layer betweem
+
+
+## Allocating Attention
+
+- Each attention head within a layer has several projections:
+    - 'q_proj' and 'k_proj' determine which other tokens are relevant
+    - 'v_proj' determines what information gets added if relevant
+    - 'o_proj' combines the added info for each token
+
+
+## Allocating Attention
+
+- 'q_proj': map from token space to question space
+
+![](projection-1.png){fig-align="center"}
+
+
+## Allocating Attention
+
+- 'k_proj': map from token space to answer space
+
+![](projection-2.png){fig-align="center"}
+
+
+## Allocating Attention
+
+- 'v_proj': what each token passes on if attended to
+
+![](projection-3.png){fig-align="center"}
+
+
+## Allocating Attention
+
+- 'o_proj': writes the combined information into the next layer
+
+![](projection-4.png){fig-align="center"}
+
+
+
+## Encoder Models: BERT
+
+- 22 Transformer Layers
+- 150M paramters
+- Head is trained to predict _masked_ words
+
+![](mask_training.png){fig-align="center"}
+
+
+## Encoder Models: BERT
+
+- 22 Transformer Layers
+- 150M paramters
+- Head is trained to predict _masked_ words
+
+![](mask_training_2.png){fig-align="center"}
+
+
+
+## Encoder Models
+
+- Excel at all non-generative tasks
+  - Classification
+  - Named Entity Recognition
+  - Similarity
+- Fast
+- Cannot Generate Text
+- Less Efficient Training
+
+## Decoder Models
+
+- ChatGPT, Claude, Gemini, Qwen, etc
+- Head is configured to predict next token probability
+
+
+## Decoder Models
+
+- Can sort of do anything
+- Easier to train
+  - Can get bigger
+  - People think they show more 'emergence'
+
+
+## Vision Transformers
+
+::: {.r-stack}
+::: {.fragment .fade-out fragment-index=0}
+![](context_blobs.png){height=480}
+
+- Context let's us recognize objects
 :::
 
 
-## Optuna Code
 
-- Choose your hyperparameters and their ranges:
+::: {.fragment .fade-in-then-out fragment-index=0}
+![](context_blobs_circled.png){height=480}
 
-```{python}
-#| echo: true
-#| eval: false
-def lstm_objective(trial):
-    # Hyperparameters to optimize over
-    embedding_dim = trial.suggest_categorical("embedding_dim", [16, 32, 64, 128])
-    hidden_size = trial.suggest_categorical("hidden_size", [32, 64, 128])
-    num_layers = trial.suggest_int("num_layers", 1, 3)
-    dropout = trial.suggest_float("dropout", 0.0, 0.5)
-    learning_rate = trial.suggest_float("learning_rate", 1e-4, 1e-2, log=True)
-    weight_decay = trial.suggest_float("weight_decay", 1e-6, 1e-2, log=True)
-    batch_size = trial.suggest_categorical("batch_size", [128, 256, 512])
+- Can we identify these blobs?
+:::
 
+::: {.fragment fragment-index=1}
+![](context_blobs_labelled.png){height=480}
 
-```
+- Each blob is the same pixels
+:::
+:::
+
+[Torralba, Murphy and Freeman 2010]{style="font-size: 50%;"}
 
 
-## Optuna Code
+## Vision Transformers: ViT
 
-- Make you NN class depend on the values
-
-```{python}
-#| echo: true
-#| eval: false
-class TrialLSTMModel(nn.Module):
-        def __init__(self, input_size):
-            super(TrialLSTMModel, self).__init__()
-            self.embedding = nn.Embedding(input_size, embedding_dim)
-            self.drop1 = nn.Dropout(dropout)
-            self.lstm = nn.LSTM(input_size=embedding_dim,
-                                hidden_size=hidden_size,
-                                num_layers=num_layers,
-                                dropout=dropout if num_layers > 1 else 0,
-                                batch_first=True)
-            self.drop2 = nn.Dropout(dropout)
-            self.dense = nn.Linear(hidden_size, 1)
+![Dosovitskiy et al. 2020](vit_figure.png){fig-align="center"}
 
 
-
-```
-
+## Vision Transformers: ViT
 
 
-## Optuna Code
-
-- Run the trial!
-
-```{python}
-#| echo: true
-#| eval: false
-study = optuna.create_study(direction="maximize")
-study.optimize(lstm_objective, n_trials=20)
-```
-
-- You will need a bit more boilerplate but its not bad
-- There are a lot of sophisticated features
+- Divide image into 14x14 patches
+- Each Patch gets 786x1 token
+- single CLS token summarizes entire image
+- Representation is maintained at each level
 
 
 
 
+## Vision Transformers
 
-## Get a small boost
+::: {.r-stack}
+::: {.fragment .fade-out fragment-index=0}
+![](vision-attention-1.png){width=88%}
+:::
 
-- Before tuning 86\%
-![](pre-tune.png)
+::: {.fragment .fade-in-then-out fragment-index=0}
+![](vision-attention-2.png){width=88%}
+:::
 
-- After tuning 88\%
-![](post_tune.png)
+::: {.fragment .fade-in-then-out fragment-index=1}
+![](vision-attention-3.png){width=88%}
+:::
+
+::: {.fragment .fade-in-then-out fragment-index=2}
+![](vision-attention-4.png){width=88%}
+:::
+
+::: {.fragment .fade-in-then-out fragment-index=3}
+![](vision-attention-5.png){width=88%}
+:::
+
+::: {.fragment .fade-in-then-out fragment-index=4}
+![](vision-attention-6.png){width=88%}
+:::
+
+::: {.fragment fragment-index=5}
+![](vision-attention-7.png){width=88%}
+:::
+:::
+
+[Photo: Aos.1905, CC BY 4.0]{style="font-size: 50%;"}
 
 
-## Thanks
+## Summing Up
+
+- We have reached the end of the course!
+- Still have some work to do!
+
+
+
+
+
+## Thanks!
+
+
