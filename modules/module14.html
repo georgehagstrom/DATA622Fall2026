@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Module 14 - RNNs and NLP – DATA 622 Fall 2026</title>
+<title>Module 14 - Pretrained Models and Transformers – DATA 622 Fall 2026</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -29,7 +29,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../modules/module15.html" rel="next">
+<link href="../acknowledgements.html" rel="next">
 <link href="../modules/module13.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -71,7 +71,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
 
-<meta property="og:title" content="Module 14 - RNNs and NLP – DATA 622 Fall 2026">
+<meta property="og:title" content="Module 14 - Pretrained Models and Transformers – DATA 622 Fall 2026">
 <meta property="og:description" content="DATA 622 - Machine Learning and Big Data - CUNY School of Professional Studies">
 <meta property="og:site_name" content="DATA 622 Fall 2026">
 </head>
@@ -85,7 +85,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../modules/module1.html">Topics</a></li><li class="breadcrumb-item"><a href="../modules/module14.html">14 - RNNs and NLP</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../modules/module1.html">Topics</a></li><li class="breadcrumb-item"><a href="../modules/module14.html">14 - Pretrained Models and Transformers</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -302,13 +302,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../modules/module14.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">14 - RNNs and NLP</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../modules/module15.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">15 - Pretrained Models</span></a>
+ <span class="menu-text">14 - Pretrained Models and Transformers</span></a>
   </div>
 </li>
       </ul>
@@ -328,9 +322,9 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../modules/module1.html">Topics</a></li><li class="breadcrumb-item"><a href="../modules/module14.html">14 - RNNs and NLP</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../modules/module1.html">Topics</a></li><li class="breadcrumb-item"><a href="../modules/module14.html">14 - Pretrained Models and Transformers</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Module 14 - RNNs and NLP</h1>
+<h1 class="title">Module 14 - Pretrained Models and Transformers</h1>
 </div>
 
 
@@ -349,25 +343,31 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="overview" class="level3">
 <h3 class="anchored" data-anchor-id="overview">Overview</h3>
-<p>Recurrent Neural Networks are a class of architectures that are used to perform machine learning on sequential data, such as time-series, biological sequences including DNA and Proteins, state transitions of machines, customer behavior, audio signals, and written language. RNNs efficiently share weights by applying the same network architecture each element of the sequence and the activations of the network on the previous sequence, enabling them to take advantage of the inductive bias in the data. We will focus on applications to language, which have become pivotal in technological advancement in the past decade plus. This week we will learn about basic RNN architecture, including Long Short Term Memory networks (LSTMs). In order to use these networks for NLP tasks, we will need to use word embeddings, which can either be learned as the network is trained or imported from external libraries and potentially fine-tuned in the training process. The material covered this week will build up to next week where we will study transformers and pre-trained models.</p>
+<p>An emerging trend in the past decade that is only growing stronger is that labs, companies, and other organizations have released large models trained on huge amounts of data. These models are not necessarily tailored to any particular task, but can instead be adapted with a small amount of data to suit a wide variety of needs. This fine-tuning process turns a base large language model into a chatbot, and it can be used across the domains where neural network models are successful. Most of these foundation models are based on the transformer architecture. In this week we will study the transformer architecture and learn how and when to apply pre-trained models to solve problems that we may encounter.</p>
 </section>
 <section id="learning-objectives" class="level3">
 <h3 class="anchored" data-anchor-id="learning-objectives">Learning Objectives</h3>
 <ul>
-<li>RNNs and Sequential Data</li>
-<li>Word Embeddings and Dimensionality Reduction</li>
-<li>LSTMs</li>
+<li>Pre-trained models</li>
+<li>Fine-tuning and LoRA</li>
+<li>RNN architecture and word embeddings</li>
+<li>Transformer Architectures</li>
 </ul>
 </section>
 <section id="readings" class="level3">
 <h3 class="anchored" data-anchor-id="readings">Readings</h3>
+<p>There are a number of readings this week. Your homework can be done just using the lecture notes and coding vignettes that were released last week. However, these readings can give you additional learning if you want to go deeper and help depending on which option you select for the homework.</p>
 <ul>
 <li><strong>ISLP</strong> (Introduction to Statistical Learning): <a href="https://www.statlearning.com/">10.5</a></li>
 <li><strong>Word Embeddings Blog</strong> <a href="https://jalammar.github.io/illustrated-word2vec/">Word2Vec Illustrated</a></li>
+<li><strong>Transformers Blog</strong> <a href="https://jalammar.github.io/illustrated-transformer/">The Illustrated Transformer</a></li>
+<li>For all the technical details: <a href="https://web.stanford.edu/~jurafsky/slp3">Chapters 7 and 9 of Jurafsky and Martin</a></li>
+<li>Vision transformers: <a href="https://arxiv.org/abs/2010.11929">Section 3.1 and Figure 1 of Dosovitskiy et al.</a></li>
+<li>Andrew Ng on <a href="https://www.deeplearning.ai/the-batch/when-to-fine-tune-and-when-not-to">when to fine-tune and when not to</a></li>
+<li>PyTorch tutorial on <a href="https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html">transfer learning for computer vision</a> Helps with option 2</li>
+<li>Hugging Face guide to <a href="https://huggingface.co/docs/peft/task_guides/image_classification_lora">image classification using LoRA</a> Helps with option 3</li>
+<li>Databricks guide on <a href="https://www.databricks.com/blog/efficient-fine-tuning-lora-guide-llms">choosing LoRA hyperparameters</a> If you want to do option 3 in the homework</li>
 </ul>
-</section>
-<section id="videos" class="level3">
-<h3 class="anchored" data-anchor-id="videos">Videos</h3>
 
 
 </section>
@@ -944,8 +944,8 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../modules/module15.html" class="pagination-link" aria-label="15 - Pretrained Models">
-        <span class="nav-page-text">15 - Pretrained Models</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../acknowledgements.html" class="pagination-link" aria-label="Acknowledgements">
+        <span class="nav-page-text">Acknowledgements</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
