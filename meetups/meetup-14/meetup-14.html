@@ -12,7 +12,7 @@
 
   <meta name="author" content="George I. Hagstrom">
   <meta name="dcterms.date" content="2026-12-07">
-  <title>DATA 622 Fall 2026 – DATA 622 Meetup 14: RNNs and Text</title>
+  <title>DATA 622 Fall 2026 – DATA 622 Meetup 14: Pretrained Models and Transformers</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -386,7 +386,7 @@
       margin-right: 0; 
     }
   </style>
-<meta property="og:title" content="DATA 622 Meetup 14: RNNs and Text – DATA 622 Fall 2026">
+<meta property="og:title" content="DATA 622 Meetup 14: Pretrained Models and Transformers – DATA 622 Fall 2026">
 <meta property="og:site_name" content="DATA 622 Fall 2026">
 </head>
 <body class="quarto-light">
@@ -394,7 +394,7 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">DATA 622 Meetup 14: RNNs and Text</h1>
+  <h1 class="title">DATA 622 Meetup 14: Pretrained Models and Transformers</h1>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -406,26 +406,409 @@ George I. Hagstrom
 
   <p class="date">2026-12-07</p>
 </section>
+<section id="december-15th-capstone-showcase" class="slide level2">
+<h2>December 15th Capstone Showcase!</h2>
+<p><img data-src="Dec2026Seminar.png" height="500"></p>
+<p><a href="https://us02web.zoom.us/meeting/register/UYDA_CApTNaen1cMy510VA">Sign up</a></p>
+</section>
+<section id="new-course-announcement" class="slide level2">
+<h2>New Course Announcement</h2>
+<ul>
+<li>DATA 661: Independent Study in Agentic Coding</li>
+<li>Professor: Andy Catlin</li>
+</ul>
+<div style="font-size: 70%;">
+<ul>
+<li>You’ll direct an AI coding agent such as Claude Code to build applications, from first idea to working product.</li>
+<li>You’ll do the most human tasks yourself, before and after the build: discovery (deciding what to build) and evaluation (judging whether it worked).</li>
+<li>Data science and GenAI graduates often go on to careers as product managers or applied AI engineers, so you’ll practice each task from both points of view.</li>
+</ul>
+</div>
+</section>
 <section id="week-summary" class="slide level2">
 <h2>Week Summary</h2>
-<!-- TODO: in Spring this deck said Lab 7 was due 5/10, two weeks later than the
-     published schedule. The Fall schedule puts Lab 7 at the Nov 30 meetup
-     (due Sun 11/29). Pick whichever you actually want and delete this note. -->
 <ul>
-<li>CIFAR100 problem: Lab 7 Due 11/29
-<ul>
-<li>Lab 8 shortened, available soon</li>
-</ul></li>
-<li>Schedule Final Presentations Next Week</li>
-<li>RNNs and Text this week</li>
-<li>Pretrained Models next week</li>
+<li>Lab 7 due Sunday December 13th</li>
+<li>Final Project Demos next week</li>
+<li>This week: transformers, attention, and pre-trained networks</li>
 </ul>
 </section>
-<section id="end-of-semester-gathering" class="slide level2">
-<h2>End of Semester Gathering?</h2>
-<ul>
-<li>Post in the Slack if you are interested!</li>
+<section id="pre-trained-models-hugging-faces" class="slide level2">
+<h2>Pre-Trained Models: Hugging Faces</h2>
+
+<img data-src="hugging_faces.png" class="r-stretch quarto-figure-center"><p class="caption">HF: State of Open Source 2026</p><ul>
+<li>The top 200 models are 50% of the downloads</li>
 </ul>
+</section>
+<section id="foundation-models" class="slide level2">
+<h2>Foundation Models</h2>
+
+<img data-src="foundation_models.png" class="r-stretch quarto-figure-center"><p class="caption">Stanford AI Report 2024</p><ul>
+<li>Large number of foundation models released</li>
+</ul>
+</section>
+<section id="what-is-a-foundation-model" class="slide level2">
+<h2>What is a foundation model?</h2>
+<ul>
+<li>Very Large, generalist model</li>
+</ul>
+<div>
+
+</div>
+<div class="quarto-layout-panel" data-layout="[[25,75],[25,75],[25,75]]">
+<div class="quarto-layout-row quarto-layout-valign-center">
+<div class="quarto-layout-cell" style="flex-basis: 25.0%;justify-content: center;">
+<p><img data-src="qwen_logo.png"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 75.0%;justify-content: flex-start;">
+<p>Text: up to 235B parameters</p>
+</div>
+</div>
+<div class="quarto-layout-row quarto-layout-valign-center">
+<div class="quarto-layout-cell" style="flex-basis: 25.0%;justify-content: center;">
+<p><img data-src="meta_logo.png"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 75.0%;justify-content: flex-start;">
+<p>Images: DINOv2, up to 1.1B parameters</p>
+</div>
+</div>
+<div class="quarto-layout-row quarto-layout-valign-center">
+<div class="quarto-layout-cell" style="flex-basis: 25.0%;justify-content: center;">
+<p><img data-src="chronos_logo.png"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 75.0%;justify-content: flex-start;">
+<p>Time series: up to 710M parameters</p>
+</div>
+</div>
+</div>
+</section>
+<section id="what-is-a-foundation-model-1" class="slide level2">
+<h2>What is a Foundation Model?</h2>
+<ul>
+<li>Trained on huge, but non-specific datasets</li>
+</ul>
+
+<img data-src="training_data_owid.png" class="r-stretch"></section>
+<section id="what-is-a-foundation-model-2" class="slide level2">
+<h2>What is a Foundation Model?</h2>
+<ul>
+<li>Text, images, even time series</li>
+</ul>
+
+<img data-src="training_data_sizes.png" class="r-stretch"></section>
+<section id="what-is-a-foundation-model-3" class="slide level2">
+<h2>What is a Foundation Model?</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>Self-supervised
+<ul>
+<li>Unseen image patch</li>
+<li>Next token</li>
+</ul></li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div class="r-stack">
+<div class="fragment fade-out" data-fragment-index="0">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="mae.png"></p>
+<figcaption>He et al.&nbsp;2021</figcaption>
+</figure>
+</div>
+</div>
+<div class="fragment" data-fragment-index="0">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="next_token.gif"></p>
+<figcaption>Alammar: The Illustrated GPT-2</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="foundation-models-are-bigger-and-better" class="slide level2">
+<h2>Foundation Models are Bigger and Better</h2>
+<div style="background: #f3f5f8; border-left: 8px solid #2a76dd; border-radius: 8px; padding: 0.8em 1.2em; margin-top: 1em;">
+<p>Unless you are a huge organization, a foundation model will be larger, will be trained on more data, and will be trained by much greater computational resources than whatever you can do on your own.</p>
+</div>
+</section>
+<section id="pre-trained-models-rapidly-adapt" class="slide level2">
+<h2>Pre-Trained Models Rapidly Adapt</h2>
+
+<img data-src="bit_fig1.png" class="r-stretch quarto-figure-center"><p class="caption">Kolesnikov et al.&nbsp;2020</p><ul>
+<li>Seeing a small number training data enables a foundation model to perform at a high level</li>
+</ul>
+</section>
+<section id="fine-tuning-large-models" class="slide level2">
+<h2>Fine Tuning Large Models</h2>
+<ul>
+<li>LLMs start life as “Base Models”</li>
+<li>They just produce text:</li>
+</ul>
+
+<img data-src="mistral_text.png" class="r-stretch"></section>
+<section id="fine-tuning-large-models-1" class="slide level2">
+<h2>Fine Tuning Large Models</h2>
+<ul>
+<li>To make LLMs useful, they must be specified to a task</li>
+<li>Train them on examples of what you are looking for!</li>
+</ul>
+<div id="ee2fd29f" class="cell" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a></a>{<span class="st">"messages"</span>: [</span>
+<span id="cb1-2"><a></a>  {<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="st">"What are the main risks of investing in bonds?"</span>},</span>
+<span id="cb1-3"><a></a>  {<span class="st">"role"</span>: <span class="st">"assistant"</span>, <span class="st">"content"</span>: <span class="st">"The main risks include interest rate risk, credit risk, and inflation risk..."</span>},</span>
+<span id="cb1-4"><a></a>  {<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="st">"Can you explain interest rate risk more?"</span>},</span>
+<span id="cb1-5"><a></a>  {<span class="st">"role"</span>: <span class="st">"assistant"</span>, <span class="st">"content"</span>: <span class="st">"When interest rates rise, existing bond prices fall because..."</span>},</span>
+<span id="cb1-6"><a></a>  {<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="st">"So should I avoid bonds when rates are rising?"</span>},</span>
+<span id="cb1-7"><a></a>  {<span class="st">"role"</span>: <span class="st">"assistant"</span>, <span class="st">"content"</span>: <span class="st">"Not necessarily. Short-duration bonds are less affected..."</span>}</span>
+<span id="cb1-8"><a></a>]}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="fine-tuning" class="slide level2">
+<h2>Fine Tuning</h2>
+<ul>
+<li>Fine tuning works like regular training but:
+<ul>
+<li>Smaller Dataset</li>
+<li>Fewer epochs</li>
+<li>Sometimes only modify part of the network</li>
+</ul></li>
+</ul>
+</section>
+<section id="fine-tuning-resnet-50" class="slide level2">
+<h2>Fine Tuning ResNet-50</h2>
+<ul>
+<li>Option 1: Entire Network</li>
+</ul>
+<div id="5d459584" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a></a><span class="kw">class</span> ResNetCIFAR(nn.Module):</span>
+<span id="cb2-2"><a></a></span>
+<span id="cb2-3"><a></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
+<span id="cb2-4"><a></a>        <span class="bu">super</span>(ResNetCIFAR, <span class="va">self</span>).<span class="fu">__init__</span>()</span>
+<span id="cb2-5"><a></a>        <span class="va">self</span>.resnet <span class="op">=</span> torchvision.models.resnet50(weights<span class="op">=</span><span class="st">"IMAGENET1K_V2"</span>) <span class="co"># Get the weights</span></span>
+<span id="cb2-6"><a></a>        <span class="va">self</span>.resnet.fc <span class="op">=</span> nn.Linear(<span class="dv">2048</span>, <span class="dv">100</span>) <span class="co"># Replace the last layer. This is just the lingo used in the</span></span>
+<span id="cb2-7"><a></a>        <span class="co"># original resnet object, fc stands for fully connected</span></span>
+<span id="cb2-8"><a></a></span>
+<span id="cb2-9"><a></a>    <span class="kw">def</span> forward(<span class="va">self</span>, x):</span>
+<span id="cb2-10"><a></a>        <span class="co"># A few things are happening here. upsample is scaling up</span></span>
+<span id="cb2-11"><a></a>        <span class="co"># the input image to the 224x224 resnet input size. Then self.resnet</span></span>
+<span id="cb2-12"><a></a>        <span class="co"># applies the resnet network to the image.</span></span>
+<span id="cb2-13"><a></a>        <span class="cf">return</span> <span class="va">self</span>.resnet(upsample(x))</span>
+<span id="cb2-14"><a></a></span>
+<span id="cb2-15"><a></a><span class="co"># Create an instance</span></span>
+<span id="cb2-16"><a></a>resnet_model <span class="op">=</span> ResNetCIFAR()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="fine-tuning-resnet-50-1" class="slide level2">
+<h2>Fine Tuning ResNet-50</h2>
+<ul>
+<li>Entire Network</li>
+</ul>
+<div id="88ef9858" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a></a><span class="co"># We get the parameters for each layer separately</span></span>
+<span id="cb3-2"><a></a>head_params <span class="op">=</span> <span class="bu">list</span>(resnet_model.resnet.fc.parameters())</span>
+<span id="cb3-3"><a></a>body_params <span class="op">=</span> [p <span class="cf">for</span> name, p <span class="kw">in</span> resnet_model.named_parameters() <span class="cf">if</span> <span class="kw">not</span> name.startswith(<span class="st">'resnet.fc'</span>)]</span>
+<span id="cb3-4"><a></a></span>
+<span id="cb3-5"><a></a><span class="co"># We define the optimizer, note that we put a different learning rate for each group of parameters</span></span>
+<span id="cb3-6"><a></a>resnet_optimizer <span class="op">=</span> Adam([{<span class="st">'params'</span>: body_params, <span class="st">'lr'</span>: <span class="fl">1e-4</span>},</span>
+<span id="cb3-7"><a></a>                         {<span class="st">'params'</span>: head_params, <span class="st">'lr'</span>: <span class="fl">1e-3</span>}],</span>
+<span id="cb3-8"><a></a>                        weight_decay<span class="op">=</span><span class="fl">1e-4</span>)</span>
+<span id="cb3-9"><a></a></span>
+<span id="cb3-10"><a></a><span class="co"># This is the training module</span></span>
+<span id="cb3-11"><a></a>resnet_module <span class="op">=</span> SimpleModule.classification(resnet_model, num_classes<span class="op">=</span><span class="dv">100</span>, optimizer<span class="op">=</span>resnet_optimizer)</span>
+<span id="cb3-12"><a></a></span>
+<span id="cb3-13"><a></a>resnet_trainer <span class="op">=</span> Trainer(max_epochs<span class="op">=</span><span class="dv">3</span>,</span>
+<span id="cb3-14"><a></a>                         accelerator<span class="op">=</span><span class="st">'gpu'</span>,</span>
+<span id="cb3-15"><a></a>                         precision<span class="op">=</span><span class="st">'16-mixed'</span>,</span>
+<span id="cb3-16"><a></a>                         logger<span class="op">=</span>CSVLogger(<span class="st">'logs'</span>, name<span class="op">=</span><span class="st">'ResNet50'</span>),</span>
+<span id="cb3-17"><a></a>                         callbacks<span class="op">=</span>[ErrorTracker(), PrintMetrics(),</span>
+<span id="cb3-18"><a></a>                                    ModelCheckpoint(monitor<span class="op">=</span><span class="st">'valid_loss'</span>, mode<span class="op">=</span><span class="st">'min'</span>)])</span>
+<span id="cb3-19"><a></a></span>
+<span id="cb3-20"><a></a>resnet_trainer.fit(resnet_module, datamodule<span class="op">=</span>pretrained_dm)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="fine-tuning-resnet-50-2" class="slide level2">
+<h2>Fine Tuning ResNet-50</h2>
+<ul>
+<li>Loop through and freeze/unfreeze!</li>
+</ul>
+<div id="82d30165" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a></a><span class="co"># Freeze everything except the last block (layer4) and the output layer (fc) via a loop</span></span>
+<span id="cb4-2"><a></a></span>
+<span id="cb4-3"><a></a><span class="cf">for</span> name, param <span class="kw">in</span> resnet_model.resnet.named_parameters():</span>
+<span id="cb4-4"><a></a>    <span class="cf">if</span> <span class="kw">not</span> name.startswith((<span class="st">'layer4'</span>, <span class="st">'fc'</span>)):</span>
+<span id="cb4-5"><a></a>        param.requires_grad <span class="op">=</span> <span class="va">False</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="fine-tuning-resnet-50-3" class="slide level2">
+<h2>Fine Tuning ResNet-50</h2>
+<ul>
+<li>Loop through and freeze/unfreeze!</li>
+<li>Typical to fine-tune layers near the top</li>
+</ul>
+</section>
+<section id="fine-tune-big-models" class="slide level2">
+<h2>Fine Tune Big Models?</h2>
+<ul>
+<li>BERT has 150M parameters</li>
+<li>Qwen 0.5B</li>
+<li>Others have much more, some approach 1T parameters</li>
+<li>Will NOT fit in your GPU RAM</li>
+</ul>
+</section>
+<section id="lora" class="slide level2">
+<h2>LoRA</h2>
+<ul>
+<li>LoRA stands for Low Rank Adaptation</li>
+<li>For the Linear Algebra Knowers:</li>
+</ul>
+<p><span class="math display">\[
+L = M_1 \times M_2^t
+\]</span></p>
+<ul>
+<li><span class="math inline">\(M_1\)</span> and <span class="math inline">\(M_2\)</span> are <span class="math inline">\(N\times r\)</span> matrices</li>
+<li>Way of generating full size matrix with small number of parameters to learn</li>
+</ul>
+</section>
+<section id="lora-1" class="slide level2">
+<h2>LoRA</h2>
+<ul>
+<li>LoRA stands for Low Rank Adaptation</li>
+<li>For the Linear Algebra Knowers:</li>
+</ul>
+<p><span class="math display">\[
+Q_{FT} = Q + \alpha L
+\]</span></p>
+</section>
+<section id="lora-2" class="slide level2">
+<h2>LoRA</h2>
+<ul>
+<li>LoRA is standard technique to fine-tune large transformers</li>
+<li>Key hyperparameters:
+<ul>
+<li>Rank <span class="math inline">\(r\)</span>: Higher <span class="math inline">\(r\)</span> is more complex and costlier</li>
+<li>Higher <span class="math inline">\(\alpha\)</span>: <span class="math inline">\(\alpha\)</span> is “size” of perturbation</li>
+<li>Components: ‘q_proj’ and ‘v_proj’, ‘MLP’ layer</li>
+</ul></li>
+<li>Apply LoRA to every layer</li>
+</ul>
+</section>
+<section id="lora-implementation" class="slide level2">
+<h2>LoRA Implementation</h2>
+<ul>
+<li>Hugging Faces has great tools for this</li>
+</ul>
+<div id="4a70364e" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a></a><span class="kw">class</span> DinoLoRA(nn.Module):</span>
+<span id="cb5-2"><a></a></span>
+<span id="cb5-3"><a></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
+<span id="cb5-4"><a></a>        <span class="bu">super</span>(DinoLoRA, <span class="va">self</span>).<span class="fu">__init__</span>()</span>
+<span id="cb5-5"><a></a>        lora_config <span class="op">=</span> LoraConfig(r<span class="op">=</span><span class="dv">8</span>,  <span class="co"># rank of each update</span></span>
+<span id="cb5-6"><a></a>                                 lora_alpha<span class="op">=</span><span class="dv">16</span>, <span class="co"># scale of the update</span></span>
+<span id="cb5-7"><a></a>                                 lora_dropout<span class="op">=</span><span class="fl">0.1</span>,</span>
+<span id="cb5-8"><a></a>                                 target_modules<span class="op">=</span>[<span class="st">'query'</span>, <span class="st">'value'</span>])  <span class="co"># which weight matrices to adapt</span></span>
+<span id="cb5-9"><a></a>        <span class="co"># This line is doing a lot of work. It is loading the DINOv2 model but enabling the</span></span>
+<span id="cb5-10"><a></a>        <span class="co"># training to occur throught the sparse weights</span></span>
+<span id="cb5-11"><a></a>        <span class="va">self</span>.dino <span class="op">=</span> get_peft_model(AutoModel.from_pretrained(<span class="st">"facebook/dinov2-base"</span>), lora_config)</span>
+<span id="cb5-12"><a></a>        <span class="va">self</span>.head <span class="op">=</span> nn.Linear(<span class="dv">768</span>, <span class="dv">100</span>) <span class="co"># Adding the classifier head</span></span>
+<span id="cb5-13"><a></a></span>
+<span id="cb5-14"><a></a>    <span class="kw">def</span> forward(<span class="va">self</span>, x):</span>
+<span id="cb5-15"><a></a>        <span class="co"># Get the cls token (and upsample)</span></span>
+<span id="cb5-16"><a></a>        cls_token <span class="op">=</span> <span class="va">self</span>.dino(pixel_values<span class="op">=</span>upsample(x)).last_hidden_state[:, <span class="dv">0</span>]</span>
+<span id="cb5-17"><a></a>        <span class="co"># Apply the classifier head</span></span>
+<span id="cb5-18"><a></a>        <span class="cf">return</span> <span class="va">self</span>.head(cls_token)</span>
+<span id="cb5-19"><a></a></span>
+<span id="cb5-20"><a></a>lora_model <span class="op">=</span> DinoLoRA()</span>
+<span id="cb5-21"><a></a>lora_model.dino.print_trainable_parameters()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="lora-implementation-1" class="slide level2">
+<h2>LoRA Implementation</h2>
+<ul>
+<li>Hugging Faces has great tools for this</li>
+</ul>
+<div id="6a4099c6" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a></a>lora_params <span class="op">=</span> [p <span class="cf">for</span> p <span class="kw">in</span> lora_model.dino.parameters() <span class="cf">if</span> p.requires_grad]</span>
+<span id="cb6-2"><a></a></span>
+<span id="cb6-3"><a></a><span class="co"># Different learning rate for the classification head</span></span>
+<span id="cb6-4"><a></a>lora_optimizer <span class="op">=</span> Adam([{<span class="st">'params'</span>: lora_params, <span class="st">'lr'</span>: <span class="fl">2e-4</span>},</span>
+<span id="cb6-5"><a></a>                       {<span class="st">'params'</span>: lora_model.head.parameters(), <span class="st">'lr'</span>: <span class="fl">1e-3</span>}])</span>
+<span id="cb6-6"><a></a></span>
+<span id="cb6-7"><a></a>lora_module <span class="op">=</span> SimpleModule.classification(lora_model, num_classes<span class="op">=</span><span class="dv">100</span>, optimizer<span class="op">=</span>lora_optimizer)</span>
+<span id="cb6-8"><a></a></span>
+<span id="cb6-9"><a></a>lora_trainer <span class="op">=</span> Trainer(max_epochs<span class="op">=</span><span class="dv">2</span>,</span>
+<span id="cb6-10"><a></a>                       accelerator<span class="op">=</span><span class="st">'gpu'</span>,</span>
+<span id="cb6-11"><a></a>                       precision<span class="op">=</span><span class="st">'16-mixed'</span>,</span>
+<span id="cb6-12"><a></a>                       logger<span class="op">=</span>CSVLogger(<span class="st">'logs'</span>, name<span class="op">=</span><span class="st">'DINOv2_LoRA'</span>),</span>
+<span id="cb6-13"><a></a>                       callbacks<span class="op">=</span>[ErrorTracker(), PrintMetrics(),</span>
+<span id="cb6-14"><a></a>                                  ModelCheckpoint(monitor<span class="op">=</span><span class="st">'valid_loss'</span>, mode<span class="op">=</span><span class="st">'min'</span>)])</span>
+<span id="cb6-15"><a></a></span>
+<span id="cb6-16"><a></a>lora_trainer.fit(lora_module, datamodule<span class="op">=</span>pretrained_dm)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="should-you-fine-tune" class="slide level2">
+<h2>Should you fine tune?</h2>
+<ul>
+<li>Range of alternatives for text and images:</li>
+</ul>
+<div style="font-size: 75%;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 68%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Approach</th>
+<th>Fits when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Prompting (zero-shot)</td>
+<td>Large model already can do the task</td>
+</tr>
+<tr class="even">
+<td>Few-shot prompting</td>
+<td>A few examples clarify an ambiguous task</td>
+</tr>
+<tr class="odd">
+<td>Retrieval (RAG)</td>
+<td>The model needs new knowledge to work</td>
+</tr>
+<tr class="even">
+<td>Agentic workflow</td>
+<td>Task breaks into verifiable steps</td>
+</tr>
+<tr class="odd">
+<td>Training from scratch</td>
+<td>Your dataset is very unique</td>
+</tr>
+<tr class="even">
+<td><strong>Fine-tuning (full or LoRA)</strong></td>
+<td>Simpler approaches fall short on accuracy, style, or cost at scale</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="transformers-and-attention" class="slide level2">
+<h2>Transformers and Attention</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<ul>
+<li>Most foundation models based on the idea of <em>attention</em></li>
+</ul>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="attention_paper.png" height="520"></p>
+<figcaption>Vaswani et al.&nbsp;2017</figcaption>
+</figure>
+</div>
+</div></div>
 </section>
 <section id="sequential-data" class="slide level2">
 <h2>Sequential Data</h2>
@@ -468,100 +851,10 @@ George I. Hagstrom
 <p><img data-src="RNN_Full.png" class="fragment" data-fragment-index="3"></p>
 </div>
 </section>
-<section id="rnn-architecture" class="slide level2">
-<h2>RNN Architecture</h2>
+<section id="neural-networks-use-one-hot-to-read" class="slide level2">
+<h2>Neural Networks use One-Hot to Read</h2>
 <ul>
-<li>Network has <span class="math inline">\(K\)</span> internal layers</li>
-<li>Activations <span class="math inline">\(A_{lk}\)</span> at sequence point <span class="math inline">\(l\)</span></li>
-<li>Need weights for the inputs <span class="math inline">\(X_{il}\)</span>:</li>
-</ul>
-<p><span class="math display">\[
-A_{lk} = g\left(\sum_{j=1}^p w_{jk} X_{lj} + \cdots \right)
-\]</span></p>
-</section>
-<section id="rnn-architecture-1" class="slide level2">
-<h2>RNN Architecture</h2>
-<ul>
-<li>Network has <span class="math inline">\(K\)</span> internal layers</li>
-<li>Activations <span class="math inline">\(A_{lk}\)</span> at sequence point <span class="math inline">\(l\)</span></li>
-<li>Need weights for the old activations <span class="math inline">\(A_{(l-1),s}\)</span>:</li>
-</ul>
-<p><span class="math display">\[
-A_{lk} = g\left(\sum_{j=1}^p w_{jk} X_{lj} + \sum_{s=1}^K u_{sk} A_{(l-1),s} + \cdots \right)
-\]</span></p>
-</section>
-<section id="rnn-architecture-2" class="slide level2">
-<h2>RNN Architecture</h2>
-<ul>
-<li>Network has <span class="math inline">\(K\)</span> internal layers</li>
-<li>Activations <span class="math inline">\(A_{lk}\)</span> at sequence point <span class="math inline">\(l\)</span></li>
-<li>Need a bias:</li>
-</ul>
-<p><span class="math display">\[
-A_{lk} = g\left(w_{0k} +\sum_{j=1}^p w_{jk} X_{lj} + \sum_{s=1}^K u_{sk} A_{(l-1),s} \right)
-\]</span></p>
-</section>
-<section id="rnn-architecture-3" class="slide level2">
-<h2>RNN Architecture</h2>
-<ul>
-<li>Need to Calculate Output <span class="math inline">\(O_l\)</span>:</li>
-<li>Regression:</li>
-</ul>
-<p><span class="math display">\[
-O_l = \beta_0 + \sum_k=1^K \beta_k A_{lk}
-\]</span></p>
-</section>
-<section id="rnn-architecture-4" class="slide level2">
-<h2>RNN Architecture</h2>
-<ul>
-<li>Need to Calculate Output <span class="math inline">\(O_l\)</span>:</li>
-<li>Classification:</li>
-</ul>
-<p><span class="math display">\[
-O_l = g(\beta_0 + \sum_k=1^K \beta_k A_{lk})
-\]</span></p>
-</section>
-<section id="rnn-architecture-5" class="slide level2">
-<h2>RNN Architecture</h2>
-<ul>
-<li>Need to Calculate Output <span class="math inline">\(O_l\)</span>:</li>
-<li>Can also calculate <span class="math inline">\(O_l\)</span> using some additional layers</li>
-</ul>
-</section>
-<section id="rnn-use-cases" class="slide level2">
-<h2>RNN Use Cases</h2>
-<ul>
-<li>Time Series (624…..)
-<ul>
-<li>But check out <em>Reservoir Computing</em></li>
-</ul></li>
-<li>All sorts of device use cases</li>
-<li>Audio processing</li>
-<li>NLP (But have been superseeded recently)</li>
-</ul>
-</section>
-<section id="rnn-example-imdb-sentiment" class="slide level2">
-<h2>RNN Example: IMDB Sentiment</h2>
-
-<img data-src="imdb.png" class="r-stretch quarto-figure-center"><p class="caption">imdb.com</p><ul>
-<li>IMDB contains millions of movie reviews</li>
-<li>Can we predict sentiment from text?</li>
-</ul>
-</section>
-<section id="how-can-a-neural-network-read" class="slide level2">
-<h2>How Can a Neural Network Read?</h2>
-<ul>
-<li>NLP always involves feature engineering:
-<ul>
-<li>Tokenize into words or n-grams</li>
-<li>Use Sentiment Lexicon</li>
-<li>One-Hot Encode and use ML?</li>
-</ul></li>
-</ul>
-</section>
-<section id="one-hot-and-meaning" class="slide level2">
-<h2>One-Hot and Meaning?</h2>
-<ul>
+<li>How to convert words to numbers?</li>
 <li>Consider words “angry” and “mad”
 <ul>
 <li>Almost the same word</li>
@@ -606,34 +899,6 @@ O_l = g(\beta_0 + \sum_k=1^K \beta_k A_{lk})
 <section id="how-to-embed" class="slide level2">
 <h2>How to Embed?</h2>
 <ul>
-<li>DIY Option:
-<ul>
-<li>Pick a dimension <span class="math inline">\(m\)</span></li>
-<li>Learn <span class="math inline">\(10000 \times m\)</span> weights</li>
-</ul></li>
-</ul>
-<div id="27d75ce9" class="cell" data-execution_count="1">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a></a><span class="kw">class</span> LSTMModel(nn.Module):</span>
-<span id="cb1-2"><a></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, input_size):</span>
-<span id="cb1-3"><a></a>        <span class="bu">super</span>(LSTMModel, <span class="va">self</span>).<span class="fu">__init__</span>()</span>
-<span id="cb1-4"><a></a>        <span class="va">self</span>.embedding <span class="op">=</span> nn.Embedding(input_size, <span class="dv">64</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="how-to-embed-1" class="slide level2">
-<h2>How to Embed?</h2>
-<ul>
-<li>DIY Option:
-<ul>
-<li>Pick a dimension <span class="math inline">\(m\)</span></li>
-<li>Learn <span class="math inline">\(10000 \times m\)</span> weights</li>
-<li>Weights are trained from scratch each time</li>
-<li>Embedding is unsophisticated, but optimized to your problem</li>
-</ul></li>
-</ul>
-</section>
-<section id="how-to-embed-2" class="slide level2">
-<h2>How to Embed?</h2>
-<ul>
 <li>Pretrained Options
 <ul>
 <li>Global Vectors for word representation (GloVe)</li>
@@ -642,7 +907,7 @@ O_l = g(\beta_0 + \sum_k=1^K \beta_k A_{lk})
 </ul>
 
 <img data-src="glove2.png" class="r-stretch"></section>
-<section id="how-to-embed-3" class="slide level2">
+<section id="how-to-embed-1" class="slide level2">
 <h2>How to Embed?</h2>
 <ul>
 <li>Pretrained Options
@@ -653,7 +918,7 @@ O_l = g(\beta_0 + \sum_k=1^K \beta_k A_{lk})
 </ul>
 
 <img data-src="glove.png" class="r-stretch"></section>
-<section id="how-to-embed-4" class="slide level2">
+<section id="how-to-embed-2" class="slide level2">
 <h2>How to Embed?</h2>
 <ul>
 <li>Pretrained Options
@@ -663,17 +928,17 @@ O_l = g(\beta_0 + \sum_k=1^K \beta_k A_{lk})
 <li>BERT (though it is more complicated)</li>
 </ul></li>
 </ul>
-<div id="d535d347" class="cell" data-execution_count="2">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a></a><span class="kw">class</span> LSTMModel(nn.Module):</span>
-<span id="cb2-2"><a></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, input_size):</span>
-<span id="cb2-3"><a></a>        <span class="bu">super</span>(LSTMModel, <span class="va">self</span>).<span class="fu">__init__</span>()</span>
-<span id="cb2-4"><a></a>        <span class="va">self</span>.embedding <span class="op">=</span> nn.Embedding.from_pretrained(</span>
-<span id="cb2-5"><a></a>            glove_embeddings,</span>
-<span id="cb2-6"><a></a>            freeze<span class="op">=</span><span class="va">True</span></span>
-<span id="cb2-7"><a></a>            )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="71263ee1" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a></a><span class="kw">class</span> LSTMModel(nn.Module):</span>
+<span id="cb7-2"><a></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, input_size):</span>
+<span id="cb7-3"><a></a>        <span class="bu">super</span>(LSTMModel, <span class="va">self</span>).<span class="fu">__init__</span>()</span>
+<span id="cb7-4"><a></a>        <span class="va">self</span>.embedding <span class="op">=</span> nn.Embedding.from_pretrained(</span>
+<span id="cb7-5"><a></a>            glove_embeddings,</span>
+<span id="cb7-6"><a></a>            freeze<span class="op">=</span><span class="va">True</span></span>
+<span id="cb7-7"><a></a>            )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="fine-tuning" class="slide level2">
+<section id="fine-tuning-1" class="slide level2">
 <h2>Fine Tuning</h2>
 <ul>
 <li>Pre-trained embeddings have been trained on huge corpuses of data</li>
@@ -712,147 +977,275 @@ O_l = g(\beta_0 + \sum_k=1^K \beta_k A_{lk})
 <li>LSTM has a “memory” called <span class="math inline">\(C\)</span> (Cell State)</li>
 </ul>
 </section>
-<section id="cell-state-updates" class="slide level2">
-<h2>Cell State Updates</h2>
+<section id="contextual-meaning" class="slide level2">
+<h2>Contextual Meaning</h2>
 <ul>
-<li>Each new token, update <span class="math inline">\(C_l\)</span></li>
-<li>Forget part of <span class="math inline">\(C_{l-1}\)</span></li>
-<li>Add new info from <span class="math inline">\(X_{l}\)</span> and <span class="math inline">\(h_{l-1}\)</span></li>
+<li>Consider an LSTM Processing this Text</li>
 </ul>
-<p><span class="math display">\[
-C_l = f_l C_{l-1} + i_l \tilde{C}_l
-\]</span></p>
+
+<img data-src="context-1.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<section id="contextual-meaning-1" class="slide level2">
+<h2>Contextual Meaning</h2>
+<ul>
+<li>Pronouns embedded as vectors, but mean specific things</li>
+</ul>
+
+<img data-src="context-2.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<section id="contextual-meaning-2" class="slide level2">
+<h2>Contextual Meaning</h2>
+<ul>
+<li>LSTM incorporates their meaning via long-range states</li>
+</ul>
+
+<img data-src="context-2.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<section id="contextual-meaning-3" class="slide level2">
+<h2>Contextual Meaning</h2>
+<ul>
+<li>Later, same pronouns may occur</li>
+</ul>
+
+<img data-src="context-2.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<section id="contextual-meaning-4" class="slide level2">
+<h2>Contextual Meaning</h2>
+<ul>
+<li>LSTM’s understanding too compressed to remember previous context</li>
+</ul>
+
+<img data-src="context-4.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<section id="context" class="slide level2">
+<h2>Context</h2>
+<ul>
+<li>Distant words hold key context</li>
+</ul>
+
+<img data-src="context-4.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<section id="attention" class="slide level2">
+<h2>Attention</h2>
+<ul>
+<li>Attention is a mechanism to “update” the meaning of a word based on the surrounding context</li>
+</ul>
 </section>
-<section id="forgetting" class="slide level2">
-<h2>Forgetting</h2>
+<section id="attention-1" class="slide level2">
+<h2>Attention</h2>
 <ul>
-<li>Forgetting is number between 0 and 1</li>
-<li>Depends on <span class="math inline">\(h_{l-1}\)</span> and <span class="math inline">\(X_l\)</span></li>
+<li>Consider simple sentence</li>
 </ul>
 
-<img data-src="forget.png" class="r-stretch quarto-figure-center"><p class="caption">Christopher Olah</p></section>
-<section id="input" class="slide level2">
-<h2>Input</h2>
+<img data-src="attention-1.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<section id="attention-2" class="slide level2">
+<h2>Attention</h2>
 <ul>
-<li>Input is number between 0 and 1</li>
-<li>Candidate state is new info to add</li>
+<li>Each token has an embedding</li>
 </ul>
 
-<img data-src="input.png" class="r-stretch quarto-figure-center"><p class="caption">Christopher Olah</p></section>
-<section id="cell-state-update-diagram" class="slide level2">
-<h2>Cell State Update Diagram</h2>
+<img data-src="attention-2.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<section id="attention-3" class="slide level2">
+<h2>Attention</h2>
 <ul>
-<li>Ready for the update</li>
+<li>Nearby tokens give context, change embedding in next layer</li>
 </ul>
 
-<img data-src="forget.png" class="r-stretch quarto-figure-center"><p class="caption">Christopher Olah</p></section>
-<section id="update-hidden-state" class="slide level2">
-<h2>Update Hidden State</h2>
+<img data-src="attention-3.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<section id="attention-4" class="slide level2">
+<h2>Attention</h2>
 <ul>
-<li>The hidden state is calculated from the cell state</li>
+<li>Accumulate changes to embedding in next layer</li>
 </ul>
 
-<img data-src="hidden.png" class="r-stretch quarto-figure-center"><p class="caption">Christopher Olah</p></section>
-<section id="pytorch-implementation" class="slide level2">
-<h2>PyTorch Implementation</h2>
-<div id="b98ff74b" class="cell" data-execution_count="3">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a></a><span class="kw">class</span> LSTMModel(nn.Module):</span>
-<span id="cb3-2"><a></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, input_size):</span>
-<span id="cb3-3"><a></a>        <span class="bu">super</span>(LSTMModel, <span class="va">self</span>).<span class="fu">__init__</span>()</span>
-<span id="cb3-4"><a></a>        <span class="va">self</span>.embedding <span class="op">=</span> nn.Embedding(input_size, <span class="dv">64</span>)</span>
-<span id="cb3-5"><a></a>        <span class="va">self</span>.lstm <span class="op">=</span> nn.LSTM(input_size<span class="op">=</span><span class="dv">64</span>,</span>
-<span id="cb3-6"><a></a>                            hidden_size<span class="op">=</span><span class="dv">64</span>,</span>
-<span id="cb3-7"><a></a>                            batch_first<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb3-8"><a></a>        <span class="va">self</span>.dense <span class="op">=</span> nn.Linear(<span class="dv">64</span>, <span class="dv">1</span>)</span>
-<span id="cb3-9"><a></a>    <span class="kw">def</span> forward(<span class="va">self</span>, x):</span>
-<span id="cb3-10"><a></a>        val, (h_n, c_n) <span class="op">=</span> <span class="va">self</span>.lstm(<span class="va">self</span>.embedding(x))</span>
-<span id="cb3-11"><a></a>        <span class="cf">return</span> torch.flatten(<span class="va">self</span>.dense(val[:,<span class="op">-</span><span class="dv">1</span>]))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="lstm-architecture-tips" class="slide level2">
-<h2>LSTM Architecture Tips</h2>
+<img data-src="attention-4.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<section id="attention-5" class="slide level2">
+<h2>Attention</h2>
 <ul>
-<li>Hidden Layers Become Harmful Fast
+<li>Accumulate changes to embedding in next layer</li>
+</ul>
+
+<img data-src="attention-5.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<section id="attention-6" class="slide level2">
+<h2>Attention</h2>
 <ul>
-<li>LSTM doesn’t totally eliminate vanishing gradients</li>
+<li>Accumulate changes to embedding in next layer</li>
+</ul>
+
+<img data-src="attention-6.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<section id="transformer-achitecture" class="slide level2">
+<h2>Transformer Achitecture</h2>
+<ul>
+<li>A transformer is an architecture containing layers of transformer blocks.</li>
+</ul>
+
+<img data-src="transformer.png" class="quarto-figure quarto-figure-center r-stretch" style="width:80.0%"></section>
+<section id="transformer-layer" class="slide level2">
+<h2>Transformer Layer</h2>
+<ul>
+<li>Transformer Layer has two parts:
+<ul>
+<li>Attention Mechanism</li>
+<li>MLP layer betweem</li>
 </ul></li>
-<li>Width depends on your training data</li>
-<li>Dropout, weight decay, layer norm, early stopping, data augmentation
+</ul>
+</section>
+<section id="allocating-attention" class="slide level2">
+<h2>Allocating Attention</h2>
 <ul>
-<li>Weight Freezing for Embedding</li>
+<li>Each attention head within a layer has several projections:
+<ul>
+<li>‘q_proj’ and ‘k_proj’ determine which other tokens are relevant</li>
+<li>‘v_proj’ determines what information gets added if relevant</li>
+<li>‘o_proj’ combines the added info for each token</li>
 </ul></li>
 </ul>
 </section>
-<section id="optuna" class="slide level2">
-<h2>Optuna</h2>
-<div>
+<section id="allocating-attention-1" class="slide level2">
+<h2>Allocating Attention</h2>
 <ul>
-<li class="fragment">How do we systematically search to find the best hyperparameters when there are many?</li>
-<li class="fragment">Grid Search is ineffcient when there are many parameters</li>
-<li class="fragment">Better: Sample parameters randomly, bias to where you have been getting better results</li>
+<li>‘q_proj’: map from token space to question space</li>
+</ul>
+
+<img data-src="projection-1.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<section id="allocating-attention-2" class="slide level2">
+<h2>Allocating Attention</h2>
+<ul>
+<li>‘k_proj’: map from token space to answer space</li>
+</ul>
+
+<img data-src="projection-2.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<section id="allocating-attention-3" class="slide level2">
+<h2>Allocating Attention</h2>
+<ul>
+<li>‘v_proj’: what each token passes on if attended to</li>
+</ul>
+
+<img data-src="projection-3.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<section id="allocating-attention-4" class="slide level2">
+<h2>Allocating Attention</h2>
+<ul>
+<li>‘o_proj’: writes the combined information into the next layer</li>
+</ul>
+
+<img data-src="projection-4.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<section id="encoder-models-bert" class="slide level2">
+<h2>Encoder Models: BERT</h2>
+<ul>
+<li>22 Transformer Layers</li>
+<li>150M paramters</li>
+<li>Head is trained to predict <em>masked</em> words</li>
+</ul>
+
+<img data-src="mask_training.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<section id="encoder-models-bert-1" class="slide level2">
+<h2>Encoder Models: BERT</h2>
+<ul>
+<li>22 Transformer Layers</li>
+<li>150M paramters</li>
+<li>Head is trained to predict <em>masked</em> words</li>
+</ul>
+
+<img data-src="mask_training_2.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<section id="encoder-models" class="slide level2">
+<h2>Encoder Models</h2>
+<ul>
+<li>Excel at all non-generative tasks
+<ul>
+<li>Classification</li>
+<li>Named Entity Recognition</li>
+<li>Similarity</li>
+</ul></li>
+<li>Fast</li>
+<li>Cannot Generate Text</li>
+<li>Less Efficient Training</li>
+</ul>
+</section>
+<section id="decoder-models" class="slide level2">
+<h2>Decoder Models</h2>
+<ul>
+<li>ChatGPT, Claude, Gemini, Qwen, etc</li>
+<li>Head is configured to predict next token probability</li>
+</ul>
+</section>
+<section id="decoder-models-1" class="slide level2">
+<h2>Decoder Models</h2>
+<ul>
+<li>Can sort of do anything</li>
+<li>Easier to train
+<ul>
+<li>Can get bigger</li>
+<li>People think they show more ‘emergence’</li>
+</ul></li>
+</ul>
+</section>
+<section id="vision-transformers" class="slide level2">
+<h2>Vision Transformers</h2>
+<div class="r-stack">
+<div class="fragment fade-out" data-fragment-index="0">
+<p><img data-src="context_blobs.png" height="480"></p>
+<ul>
+<li>Context let’s us recognize objects</li>
 </ul>
 </div>
-</section>
-<section id="optuna-code" class="slide level2">
-<h2>Optuna Code</h2>
+<div class="fragment fade-in-then-out" data-fragment-index="0">
+<p><img data-src="context_blobs_circled.png" height="480"></p>
 <ul>
-<li>Choose your hyperparameters and their ranges:</li>
+<li>Can we identify these blobs?</li>
 </ul>
-<div id="d34a7435" class="cell" data-execution_count="4">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a></a><span class="kw">def</span> lstm_objective(trial):</span>
-<span id="cb4-2"><a></a>    <span class="co"># Hyperparameters to optimize over</span></span>
-<span id="cb4-3"><a></a>    embedding_dim <span class="op">=</span> trial.suggest_categorical(<span class="st">"embedding_dim"</span>, [<span class="dv">16</span>, <span class="dv">32</span>, <span class="dv">64</span>, <span class="dv">128</span>])</span>
-<span id="cb4-4"><a></a>    hidden_size <span class="op">=</span> trial.suggest_categorical(<span class="st">"hidden_size"</span>, [<span class="dv">32</span>, <span class="dv">64</span>, <span class="dv">128</span>])</span>
-<span id="cb4-5"><a></a>    num_layers <span class="op">=</span> trial.suggest_int(<span class="st">"num_layers"</span>, <span class="dv">1</span>, <span class="dv">3</span>)</span>
-<span id="cb4-6"><a></a>    dropout <span class="op">=</span> trial.suggest_float(<span class="st">"dropout"</span>, <span class="fl">0.0</span>, <span class="fl">0.5</span>)</span>
-<span id="cb4-7"><a></a>    learning_rate <span class="op">=</span> trial.suggest_float(<span class="st">"learning_rate"</span>, <span class="fl">1e-4</span>, <span class="fl">1e-2</span>, log<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb4-8"><a></a>    weight_decay <span class="op">=</span> trial.suggest_float(<span class="st">"weight_decay"</span>, <span class="fl">1e-6</span>, <span class="fl">1e-2</span>, log<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb4-9"><a></a>    batch_size <span class="op">=</span> trial.suggest_categorical(<span class="st">"batch_size"</span>, [<span class="dv">128</span>, <span class="dv">256</span>, <span class="dv">512</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-</section>
-<section id="optuna-code-1" class="slide level2">
-<h2>Optuna Code</h2>
+<div class="fragment" data-fragment-index="1">
+<p><img data-src="context_blobs_labelled.png" height="480"></p>
 <ul>
-<li>Make you NN class depend on the values</li>
+<li>Each blob is the same pixels</li>
 </ul>
-<div id="65b52095" class="cell" data-execution_count="5">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a></a><span class="kw">class</span> TrialLSTMModel(nn.Module):</span>
-<span id="cb5-2"><a></a>        <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, input_size):</span>
-<span id="cb5-3"><a></a>            <span class="bu">super</span>(TrialLSTMModel, <span class="va">self</span>).<span class="fu">__init__</span>()</span>
-<span id="cb5-4"><a></a>            <span class="va">self</span>.embedding <span class="op">=</span> nn.Embedding(input_size, embedding_dim)</span>
-<span id="cb5-5"><a></a>            <span class="va">self</span>.drop1 <span class="op">=</span> nn.Dropout(dropout)</span>
-<span id="cb5-6"><a></a>            <span class="va">self</span>.lstm <span class="op">=</span> nn.LSTM(input_size<span class="op">=</span>embedding_dim,</span>
-<span id="cb5-7"><a></a>                                hidden_size<span class="op">=</span>hidden_size,</span>
-<span id="cb5-8"><a></a>                                num_layers<span class="op">=</span>num_layers,</span>
-<span id="cb5-9"><a></a>                                dropout<span class="op">=</span>dropout <span class="cf">if</span> num_layers <span class="op">&gt;</span> <span class="dv">1</span> <span class="cf">else</span> <span class="dv">0</span>,</span>
-<span id="cb5-10"><a></a>                                batch_first<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb5-11"><a></a>            <span class="va">self</span>.drop2 <span class="op">=</span> nn.Dropout(dropout)</span>
-<span id="cb5-12"><a></a>            <span class="va">self</span>.dense <span class="op">=</span> nn.Linear(hidden_size, <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-</section>
-<section id="optuna-code-2" class="slide level2">
-<h2>Optuna Code</h2>
-<ul>
-<li>Run the trial!</li>
-</ul>
-<div id="dbfa786b" class="cell" data-execution_count="6">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a></a>study <span class="op">=</span> optuna.create_study(direction<span class="op">=</span><span class="st">"maximize"</span>)</span>
-<span id="cb6-2"><a></a>study.optimize(lstm_objective, n_trials<span class="op">=</span><span class="dv">20</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+<p><span style="font-size: 50%;">Torralba, Murphy and Freeman 2010</span></p>
+</section>
+<section id="vision-transformers-vit" class="slide level2">
+<h2>Vision Transformers: ViT</h2>
+
+<img data-src="vit_figure.png" class="r-stretch quarto-figure-center"><p class="caption">Dosovitskiy et al.&nbsp;2020</p></section>
+<section id="vision-transformers-vit-1" class="slide level2">
+<h2>Vision Transformers: ViT</h2>
 <ul>
-<li>You will need a bit more boilerplate but its not bad</li>
-<li>There are a lot of sophisticated features</li>
+<li>Divide image into 14x14 patches</li>
+<li>Each Patch gets 786x1 token</li>
+<li>single CLS token summarizes entire image</li>
+<li>Representation is maintained at each level</li>
 </ul>
 </section>
-<section id="get-a-small-boost" class="slide level2">
-<h2>Get a small boost</h2>
+<section id="vision-transformers-1" class="slide level2">
+<h2>Vision Transformers</h2>
+<div class="r-stack">
+<div class="fragment fade-out" data-fragment-index="0">
+<p><img data-src="vision-attention-1.png" style="width:88.0%"></p>
+</div>
+<div class="fragment fade-in-then-out" data-fragment-index="0">
+<p><img data-src="vision-attention-2.png" style="width:88.0%"></p>
+</div>
+<div class="fragment fade-in-then-out" data-fragment-index="1">
+<p><img data-src="vision-attention-3.png" style="width:88.0%"></p>
+</div>
+<div class="fragment fade-in-then-out" data-fragment-index="2">
+<p><img data-src="vision-attention-4.png" style="width:88.0%"></p>
+</div>
+<div class="fragment fade-in-then-out" data-fragment-index="3">
+<p><img data-src="vision-attention-5.png" style="width:88.0%"></p>
+</div>
+<div class="fragment fade-in-then-out" data-fragment-index="4">
+<p><img data-src="vision-attention-6.png" style="width:88.0%"></p>
+</div>
+<div class="fragment" data-fragment-index="5">
+<p><img data-src="vision-attention-7.png" style="width:88.0%"></p>
+</div>
+</div>
+<p><span style="font-size: 50%;">Photo: Aos.1905, CC BY 4.0</span></p>
+</section>
+<section id="summing-up" class="slide level2">
+<h2>Summing Up</h2>
 <ul>
-<li><p>Before tuning 86% <img data-src="pre-tune.png"></p></li>
-<li><p>After tuning 88% <img data-src="post_tune.png"></p></li>
+<li>We have reached the end of the course!</li>
+<li>Still have some work to do!</li>
 </ul>
 </section>
 <section id="thanks" class="slide level2">
-<h2>Thanks</h2>
+<h2>Thanks!</h2>
 
 <div class="quarto-auto-generated-content">
 <p><img src="../../images/CUNY_SPS_Logo_Wide.png" class="slide-logo"></p>
