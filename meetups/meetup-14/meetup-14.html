@@ -555,7 +555,7 @@ George I. Hagstrom
 <li>To make LLMs useful, they must be specified to a task</li>
 <li>Train them on examples of what you are looking for!</li>
 </ul>
-<div id="ee2fd29f" class="cell" data-execution_count="1">
+<div id="2bb360ff" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a></a>{<span class="st">"messages"</span>: [</span>
 <span id="cb1-2"><a></a>  {<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="st">"What are the main risks of investing in bonds?"</span>},</span>
 <span id="cb1-3"><a></a>  {<span class="st">"role"</span>: <span class="st">"assistant"</span>, <span class="st">"content"</span>: <span class="st">"The main risks include interest rate risk, credit risk, and inflation risk..."</span>},</span>
@@ -582,7 +582,7 @@ George I. Hagstrom
 <ul>
 <li>Option 1: Entire Network</li>
 </ul>
-<div id="5d459584" class="cell" data-execution_count="2">
+<div id="18b5b592" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a></a><span class="kw">class</span> ResNetCIFAR(nn.Module):</span>
 <span id="cb2-2"><a></a></span>
 <span id="cb2-3"><a></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
@@ -606,7 +606,7 @@ George I. Hagstrom
 <ul>
 <li>Entire Network</li>
 </ul>
-<div id="88ef9858" class="cell" data-execution_count="3">
+<div id="7c996eba" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a></a><span class="co"># We get the parameters for each layer separately</span></span>
 <span id="cb3-2"><a></a>head_params <span class="op">=</span> <span class="bu">list</span>(resnet_model.resnet.fc.parameters())</span>
 <span id="cb3-3"><a></a>body_params <span class="op">=</span> [p <span class="cf">for</span> name, p <span class="kw">in</span> resnet_model.named_parameters() <span class="cf">if</span> <span class="kw">not</span> name.startswith(<span class="st">'resnet.fc'</span>)]</span>
@@ -634,7 +634,7 @@ George I. Hagstrom
 <ul>
 <li>Loop through and freeze/unfreeze!</li>
 </ul>
-<div id="82d30165" class="cell" data-execution_count="4">
+<div id="e6f9a76e" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a></a><span class="co"># Freeze everything except the last block (layer4) and the output layer (fc) via a loop</span></span>
 <span id="cb4-2"><a></a></span>
 <span id="cb4-3"><a></a><span class="cf">for</span> name, param <span class="kw">in</span> resnet_model.resnet.named_parameters():</span>
@@ -700,7 +700,7 @@ Q_{FT} = Q + \alpha L
 <ul>
 <li>Hugging Faces has great tools for this</li>
 </ul>
-<div id="4a70364e" class="cell" data-execution_count="5">
+<div id="770b9a3d" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a></a><span class="kw">class</span> DinoLoRA(nn.Module):</span>
 <span id="cb5-2"><a></a></span>
 <span id="cb5-3"><a></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
@@ -729,7 +729,7 @@ Q_{FT} = Q + \alpha L
 <ul>
 <li>Hugging Faces has great tools for this</li>
 </ul>
-<div id="6a4099c6" class="cell" data-execution_count="6">
+<div id="f04d3d3b" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a></a>lora_params <span class="op">=</span> [p <span class="cf">for</span> p <span class="kw">in</span> lora_model.dino.parameters() <span class="cf">if</span> p.requires_grad]</span>
 <span id="cb6-2"><a></a></span>
 <span id="cb6-3"><a></a><span class="co"># Different learning rate for the classification head</span></span>
@@ -928,7 +928,7 @@ Q_{FT} = Q + \alpha L
 <li>BERT (though it is more complicated)</li>
 </ul></li>
 </ul>
-<div id="71263ee1" class="cell" data-execution_count="7">
+<div id="a3d80c74" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a></a><span class="kw">class</span> LSTMModel(nn.Module):</span>
 <span id="cb7-2"><a></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, input_size):</span>
 <span id="cb7-3"><a></a>        <span class="bu">super</span>(LSTMModel, <span class="va">self</span>).<span class="fu">__init__</span>()</span>
