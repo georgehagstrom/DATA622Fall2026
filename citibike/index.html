@@ -377,6 +377,11 @@ PROJECTS = [
         "about": "One sentence about this project.",
         "url": f"{BUCKET}/contributions/team-4/public/stockout-predictions.html",
     },
+    {
+        "name": "Team 11: Manhattan departure forecasts",
+        "about": "One sentence about this project.",
+        "url": f"{BUCKET}/contributions/team-11/public/index.html",
+    },
 ]
 
 app_ui = ui.page_navbar(
@@ -415,7 +420,7 @@ def server(input, output, session):
                     ui.tags.a("Open the page", href=project["url"], target="_blank"),
                 )
             )
-        return ui.layout_columns(*cards)
+        return ui.layout_columns(*cards, col_widths=6)
 
 
 app = App(app_ui, server)
