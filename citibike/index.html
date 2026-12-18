@@ -373,8 +373,14 @@ PROJECTS = [
         "url": f"{BUCKET}/contributions/team-2/public/index.html",
     },
     {
+        "name": "Team 3: shortage alerts",
+        "about": "This project predicts the chance that each station has zero bikes or zero open docks 60 minutes ahead.",
+        "url": f"{BUCKET}/contributions/team-3/public/index.html",
+        "dashboard": "https://public.tableau.com/app/profile/jackie.yee/viz/DATA622MVPV2/Dashboard1",
+    },
+    {
         "name": "Team 4: stockout predictions",
-        "about": "One sentence about this project.",
+        "about": "This project predicts the probability that a station runs out of bikes or open docks within the next 30 minutes, using gradient boosted trees on recent station status, time of day, and station location.",
         "url": f"{BUCKET}/contributions/team-4/public/stockout-predictions.html",
     },
     {
@@ -418,6 +424,9 @@ def server(input, output, session):
                     ui.p(project["about"]),
                     ui.p(f"Last updated {updated:%b %d, %H:%M} UTC"),
                     ui.tags.a("Open the page", href=project["url"], target="_blank"),
+                    ui.tags.a("Open the evaluation dashboard", href=project["dashboard"], target="_blank")
+                    if "dashboard" in project
+                    else None,
                 )
             )
         return ui.layout_columns(*cards, col_widths=6)
